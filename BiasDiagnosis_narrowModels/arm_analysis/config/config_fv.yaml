@@ -1,0 +1,21 @@
+#preprocessing model outputs to generate score files
+json_file_path: "data/raw/fv/arcface/model_outputs.json"
+version: "allfhibe_allgenimposter.txt"
+
+#preprocessing annotation file 
+nametosave_preprocess: "arcface_allcols_allgenimp"
+attribute_files_path: "data/processed/attribute_files/fv/"
+annotation_path: "data/raw/fhibe_face_crop_align_10k.csv"
+score_path: 'data/processed/arcface_allfhibe_allgenimposter.csv'
+
+#run ARM
+attribute_files_path: "data/processed/attribute_files/fv/"
+arm_output_path: "results/fv/arm_output/"
+
+
+#process ARM results
+results_directory_arm: "results/fv/arm_results/"
+#path_results = 
+
+#save results for performance analysis
+performance_path: "results/fv/performance/"
