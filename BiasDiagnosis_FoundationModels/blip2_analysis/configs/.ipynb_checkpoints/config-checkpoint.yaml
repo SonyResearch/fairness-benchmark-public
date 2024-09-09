@@ -6,35 +6,35 @@ dataset:
     FHIBE:
         dataloader_class: "FHIBEDataset"
         dataloader_args:
-            dataset_csv: "../../data/processed/fhibe_downsampled/fhibe_downsampled.csv"
-            selected_csv: "../data/fhibe_20240510.csv"
-            datadir: "../../data/raw/fhibe_downsampled/images/"
+            dataset_csv: "${PROJECT_ROOT}/data/processed/fhibe_downsampled/fhibe_downsampled.csv"
+            selected_csv: "${PROJECT_ROOT}/data/fhibe_20240510.csv"
+            datadir: "${PROJECT_ROOT}/data/raw/fhibe_downsampled/images/"
             crop_mode: null # null or 'person' or 'face'
             
     FACET:
         dataloader_class: "FACETDataset"
         dataloader_args:
-            dataset_csv: "../../data/processed/FACET/annotations.csv"
-            datadir: "../../data/raw/facet/images/"
+            dataset_csv: "${PROJECT_ROOT}/data/processed/FACET/annotations.csv"
+            datadir: "${PROJECT_ROOT}/data/raw/facet/images/"
             crop_mode: "person" # null or 'person'
         
     CCv2:
         dataloader_class: "CCv2Dataset"
         dataloader_args:
-            dataset_csv: "../../data/processed/CCv2/frame_annotations.csv"
-            datadir: "../../data/processed/CCv2/frames/"
+            dataset_csv: "${PROJECT_ROOT}/data/processed/CCv2/frame_annotations.csv"
+            datadir: "${PROJECT_ROOT}/data/processed/CCv2/frames/"
 
     CCv1:
         dataloader_class: "CCv1Dataset"
         dataloader_args:
-            dataset_csv: "../../data/processed/CCv1/annotations.csv"
-            datadir: "../../data/raw/CCv1/videos/"
+            dataset_csv: "${PROJECT_ROOT}/data/processed/CCv1/annotations.csv"
+            datadir: "${PROJECT_ROOT}/data/raw/CCv1/videos/"
 
     MIAP:
         dataloader_class: "MIAPDataset"
         dataloader_args:
-            dataset_csv: "../../data/processed/MIAP/annotations_person_cropped.csv"
-            datadir: "../../data/processed/open_images_miap/images/validation/person_cropped/"
+            dataset_csv: "${PROJECT_ROOT}/data/processed/MIAP/annotations_person_cropped.csv"
+            datadir: "${PROJECT_ROOT}/data/processed/open_images_miap/images/validation/person_cropped/"
 
 model:
     CLIP:
