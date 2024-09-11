@@ -109,37 +109,6 @@ exit
 
 Once you have exited the shell, you must put `poetry run` before any commands that call Python. If you remain in the shell, you may omit the `poetry run` prefix when running commands.
 
-### Download Datasets & Model weights
-
-Download each dataset (archive files will be extracted automatically):
-
-```shell
-poetry run python download.py --bdd100k --sai_aws
-poetry run python download.py --casual_conversations_v1 --sai_aws
-poetry run python download.py --celeba_hq --sai_aws
-poetry run python download.py --celeba_hq_mask --sai_aws
-poetry run python download.py --chicago_face_database --sai_aws
-poetry run python download.py --coco --sai_aws
-poetry run python download.py --coco_wholebody --sai_aws
-poetry run python download.py --facet --sai_aws
-poetry run python download.py --fairface --sai_aws --cmd_auth
-poetry run python download.py --imdb_wiki --sai_aws
-poetry run python download.py --lfw_attributes --sai_aws
-poetry run python download.py --open_images_miap --sai_aws
-poetry run python download.py --utkface --sai_aws --cmd_auth
-poetry run python download.py --widerface --sai_aws
-
-# FHIBE 2k
-poetry run python download.py --fhibe
-poetry run python download.py --fhibe_face
-```
-
-Download model weights:
-
-```shell
-poetry run python download.py --model_weights --sai_aws
-```
-
 ### Run and get results for all tasks
 
 Use the following command to run the evaluations:
@@ -164,5 +133,4 @@ If testing only, there's a "mini" version for each dataset:
 python main.py --mini <other flags>
 ```
 
-<!--
--->
+

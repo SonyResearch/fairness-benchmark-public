@@ -40,6 +40,8 @@ ninja = "1.11.1.1"
 basicsr = "1.4.2"
 ruff = "^0.6.2"
 black = "^24.8.0"
+ipykernel = "^6.29.5"
+jupyterlab = "^4.2.5"
 
 [build-system]
 requires = ["poetry-core"]

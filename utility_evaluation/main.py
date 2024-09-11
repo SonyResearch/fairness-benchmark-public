@@ -12,15 +12,7 @@ import logging
 
 from utility_evaluation.datasets.fhibe import FHIBEEval
 from utility_evaluation.datasets.fhibe_face import FHIBEFaceEval
-from utility_evaluation.datasets.coco_wholebody import COCOWholebodyEval
-from utility_evaluation.datasets.widerface import WiderFaceEval
-from utility_evaluation.datasets.bdd100k import BDD100kEval
-from utility_evaluation.datasets.celeba_hq_mask import CelebAHQMaskEval
-from utility_evaluation.datasets.celeba_hq import CelebAHQEval
-from utility_evaluation.datasets.imdb_wiki import IMDBWikiEval
-from utility_evaluation.datasets.lfw_attributes import LFWAttributesEval
-from utility_evaluation.datasets.open_images_miap import OpenImagesMIAPEval
-from utility_evaluation.datasets.facet import FacetEval
+
 
 from utility_evaluation.common.utils import get_project_root
 
@@ -63,99 +55,6 @@ def get_evaluation_API(
         else:
             dataset_base = "fhibe"
 
-    if dataset_name.startswith("coco"):
-        # TODO: fix coco_wholebody saving name
-        dataframe = pd.read_csv(
-            os.path.join(processed_data_dir, "coco_2014", "coco.csv")
-        )
-    else:
-        dataframe = pd.read_csv(
-            os.path.join(processed_data_dir, dataset_name, f"{dataset_name}.csv")
-        )
-
-    if use_mini_dataset:
-        dataframe = dataframe.sample(
-            n=MINI_DATASET_SIZE,
-            random_state=DEFAULT_RANDOM_STATE,
-        ).reset_index()
-
-    if dataset_base == "fhibe":
-        evalAPI = FHIBEEval(
-            dataframe=dataframe,
-            age_buckets=age_buckets,
-            intersectional_column_names=intersectional_column_names,
-        )
-        logging.info(f"FHIBE image_list={evalAPI.image_filelist}")
-    elif dataset_base == "fhibe_face":
-        evalAPI = FHIBEFaceEval(
-            dataframe=dataframe,
-            aligned="align" in dataset_name,
-            data_dir=data_dir,
-            processed_data_dir=processed_data_dir,
-            age_buckets=age_buckets,
-            intersectional_column_names=intersectional_column_names,
-        )
-        logging.info(f"FHIBE Face image_list={evalAPI.image_filelist}")
-    elif dataset_name == "coco_wholebody" or dataset_name == "coco":
-        annotations_path = os.path.join(
-            data_dir, "coco_2014", "annotations", "instances_val2014.json"
-        )
-
-        evalAPI = COCOWholebodyEval(
-            dataframe=dataframe,
-            annotations_path=annotations_path,
-            intersectional_column_names=intersectional_column_names,
-        )
-    elif dataset_name == "widerface":
-        evalAPI = WiderFaceEval(
-            dataframe=dataframe,
-            intersectional_column_names=intersectional_column_names,
-        )
-    elif dataset_name == "bdd100k":
-        evalAPI = BDD100kEval(
-            dataframe=dataframe,
-            intersectional_column_names=intersectional_column_names,
-        )
-    elif dataset_name == "celeba_hq_mask":
-        evalAPI = CelebAHQMaskEval(
-            dataframe=dataframe,
-            aligned=True,
-            data_dir=data_dir,
-            processed_data_dir=processed_data_dir,
-            intersectional_column_names=intersectional_column_names,
-        )
-    elif dataset_name == "celeba_hq":
-        evalAPI = CelebAHQEval(
-            dataframe=dataframe,
-            aligned=True,
-            data_dir=data_dir,
-            processed_data_dir=processed_data_dir,
-            intersectional_column_names=intersectional_column_names,
-        )
-    elif dataset_name == "imdb_wiki":
-        evalAPI = IMDBWikiEval(
-            dataframe=dataframe,
-            aligned=False,
-            data_dir=data_dir,
-            processed_data_dir=processed_data_dir,
-            intersectional_column_names=intersectional_column_names,
-        )
-    elif dataset_name == "lfw_attributes":
-        evalAPI = LFWAttributesEval(
-            dataframe=dataframe,
-            aligned=False,
-            data_dir=data_dir,
-            processed_data_dir=processed_data_dir,
-            intersectional_column_names=intersectional_column_names,
-        )
-    elif dataset_name == "open_images_miap":
-        evalAPI = OpenImagesMIAPEval(
-            dataframe=dataframe,
-            masks_path=os.path.join(data_dir, dataset_name, "test_masks"),
-            intersectional_column_names=intersectional_column_names,
-        )
-    elif dataset_name == "facet":
-        evalAPI = FacetEval(dataframe=dataframe)
     else:
         raise NotImplementedError(f"{dataset_name} is not supported.")
 

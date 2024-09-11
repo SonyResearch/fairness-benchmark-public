@@ -21,44 +21,54 @@ from utility_evaluation.tasks.face_hallucination.evaluate import (
 )
 
 
-from utility_evaluation.common.constants import FHIBE_DATASETS
-
 EVAL_TASKS: dict[str, dict] = {
     "person_detection": {
         "models": ("ddod", "detr", "deformable_detr", "faster_rcnn"),
-        "datasets": ("facet", "bdd100k", "coco_wholebody", "open_images_miap")
-        + FHIBE_DATASETS["person_detection"],
+        "datasets": (
+            "fhibe_downsampled",
+        ),
         "eval_func": person_detection_evaluation,
     },
     "person_parsing": {
         "models": ("cascade_mask_rcnn", "mask2former", "mask_rcnn"),
-        "datasets": ("fhibe_downsampled", "facet", "coco", "open_images_miap"),
+        "datasets": (
+            "fhibe_downsampled",
+        ),
         "eval_func": person_parsing_evaluation,
     },
     "keypoint_estimation": {
         "models": ("simple_baseline", "hrnet", "vit_pose"),
-        "datasets": ("coco_wholebody",) + FHIBE_DATASETS["keypoint_estimation"],
+        "datasets": (
+            "fhibe_downsampled",
+        ),
         "eval_func": keypoint_estimation_evaluation,
     },
     "face_detection": {
         "models": ("dlib", "mtcnn", "retina_face"),
-        "datasets": ("coco_wholebody", "widerface") + FHIBE_DATASETS["face_detection"],
+        "datasets": (
+            "fhibe_downsampled",
+        ),
         "eval_func": face_detection_evaluation,
     },
     "face_parsing": {
         "models": ("dml_csr",),
-        "datasets": ("celeba_hq_mask",) + FHIBE_DATASETS["face_parsing"],
+        "datasets": (
+            "fhibe_face_crop_align",
+        ),
         "eval_func": face_parsing_evaluation,
     },
     "face_encoding": {
         "models": ("restyle_e4e", "restyle_psp"),
-        "datasets": ("celeba_hq_mask",) + FHIBE_DATASETS["face_encoding"],
+        "datasets": (
+            "fhibe_face_crop_align",
+        ),
         "eval_func": face_encoding_evaluation,
     },
     "face_verification": {
         "models": ("arcface", "curricular_face", "facenet"),
-        "datasets": FHIBE_DATASETS["face_verification"]
-        + ("imdb_wiki", "lfw_attributes"),
+        "datasets": (
+            "fhibe_face_crop_align",
+        ),
         "eval_func": face_verification_evaluation,
     },
     "face_hallucination": {
@@ -66,7 +76,9 @@ EVAL_TASKS: dict[str, dict] = {
             "gpen",
             "gfpgan",
         ),
-        "datasets": ("celeba_hq_mask",) + FHIBE_DATASETS["face_hallucination"],
+        "datasets": (
+            "fhibe_face_crop_align",
+        ),
         "eval_func": face_hallucination_evaluation,
     },
 }

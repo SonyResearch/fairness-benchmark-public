@@ -8,10 +8,7 @@ import torchvision.transforms as transforms
 import torch.nn.functional as F
 from tqdm import tqdm
 
-from utility_evaluation.common.pydrive_utils import (
-    create_drive_manager,
-    pydrive_download,
-)
+
 from utility_evaluation.tasks.face_verification.arcface.utils import align_faces
 from utility_evaluation.common.loaders import image_data_loader_from_paths
 from utility_evaluation.common.utils import save_json_file
@@ -49,22 +46,6 @@ def curricular_face_model(
         "CurricularFace_Backbone.pth",
     )
 
-    if not os.path.isfile(model_weights_file_path):
-        os.makedirs(os.path.dirname(model_weights_file_path), exist_ok=True)
-        if drive is None:
-            drive = create_drive_manager(cmd_auth)
-
-        try:
-            pydrive_download(
-                drive=drive,
-                link="https://drive.google.com/file/d/1upOyrPzZ5OI3p6WkA5D5JFYCeiZuaPcp",  # noqa
-                save_path=model_weights_file_path,
-            )
-        except Exception as e:
-            raise type(e)(
-                f"Error {e} when trying to load CurricularFace weights from "
-                f"{model_weights_file_path}"
-            ) from e
 
     if os.path.exists(model_weights_file_path):
         try:

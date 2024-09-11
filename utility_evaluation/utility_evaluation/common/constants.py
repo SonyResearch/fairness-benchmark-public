@@ -17,16 +17,3 @@ RESULTS_SCORES_FILENAME: str = (
 INTERSECTIONAL_RESULTS_FILENAME: str = "intersectional_results.json"
 INTERSECTIONAL_RESULTS_LATEX_FILENAME: str = "intersectional_results.tex"
 
-
-FHIBE_DATASETS: dict[str, tuple[str, ...]] = {
-    "person_detection": ("fhibe_downsampled",),
-    "person_parsing": (
-        "fhibe_downsampled",
-    ),
-    "keypoint_estimation": ("fhibe_downsampled",),
-    "face_detection": ("fhibe_downsampled",),
-    "face_parsing": ("fhibe_face_crop_align",),
-    "face_verification": ("fhibe_face_crop_align",),
-    "face_encoding": ("fhibe_face_crop_align",),
-    "face_hallucination": ("fhibe_face_crop_align",),
-}
