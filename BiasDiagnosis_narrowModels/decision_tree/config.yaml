@@ -1,0 +1,9 @@
+utility: 
+    utility_dir: '../../../project_ethics_ehcid_utility_evaluation/aggregated_results/'
+dataset:
+    fhibe:
+        dataloader_class: "FHIBEDataset"
+        dataloader_args:
+            dataset_csv: "../../data/FHIBE/fhibe.csv"
+            crop_mode: "null" # null or 'person' or 'face'
+            mask_mode: "original"
