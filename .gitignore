@@ -1,0 +1,27 @@
+.nfs*
+.DS_STORE
+**/.ipynb_checkpoints/
+client_secrets.json
+
+# compilation and distribution
+__pycache__
+_ext
+*.pyc
+*.pyd
+*.so
+*.dll
+*.egg-info/
+build/
+dist/
+wheels/
+
+# editor settings
+.idea
+.vscode/
+
+# pytorch/python/numpy/onnx formats
+*.pth
+*.pkl
+*.npy
+*.npz
+*.onnx
