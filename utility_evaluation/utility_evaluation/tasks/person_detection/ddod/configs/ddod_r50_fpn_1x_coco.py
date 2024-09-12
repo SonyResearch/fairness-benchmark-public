@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/open-mmlab/mmdetection/blob/master/configs/
 # ddod/ddod_r50_fpn_1x_coco.py
 

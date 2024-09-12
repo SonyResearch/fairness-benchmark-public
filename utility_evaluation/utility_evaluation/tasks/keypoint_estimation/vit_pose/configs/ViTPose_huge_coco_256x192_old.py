@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/ViTAE-Transformer/ViTPose/blob/main/configs/
 # body/2d_kpt_sview_rgb_img/topdown_heatmap/coco/ViTPose_huge_coco_256x192.py
 

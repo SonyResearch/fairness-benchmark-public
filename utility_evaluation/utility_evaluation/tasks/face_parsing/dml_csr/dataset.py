@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/deepinsight/insightface/blob/master/parsing/
 # dml_csr/dataset/datasets.py
 

@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/open-mmlab/mmdetection/blob/main/configs/mask2former/
 # mask2former_r50_8xb2-lsj-50e_coco.py
 

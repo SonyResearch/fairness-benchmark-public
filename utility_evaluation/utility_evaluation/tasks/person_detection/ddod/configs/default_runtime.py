@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/open-mmlab/mmdetection/blob/ecac3a77becc63f23d9f6980b2
 # a36f86acd00a8a/configs/_base_/default_runtime.py
 

@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/open-mmlab/mmdetection/blob/main/configs/common/
 # ms-poly_3x_coco-instance.py
 

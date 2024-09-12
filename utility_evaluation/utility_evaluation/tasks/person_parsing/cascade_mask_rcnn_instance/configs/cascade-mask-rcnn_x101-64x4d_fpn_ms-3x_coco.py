@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/open-mmlab/mmdetection/blob/master/configs/cascade_rcnn/
 # cascade-mask-rcnn_x101-64x4d_fpn_ms-3x_coco.py
 

@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/open-mmlab/mmdetection/blob/main/configs/_base_/
 # models/mask-rcnn_r50_fpn.py
 

@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/open-mmlab/mmdetection/blob/main/configs/
 # mask_rcnn/mask-rcnn_x101-64x4d_fpn_ms-poly_3x_coco.py
 

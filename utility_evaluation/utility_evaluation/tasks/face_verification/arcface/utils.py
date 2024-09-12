@@ -1,5 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
 # Source: https://github.com/ZhaoJ9014/face.evoLVe/blob/master/applications/align/
 # align_trans.py
 

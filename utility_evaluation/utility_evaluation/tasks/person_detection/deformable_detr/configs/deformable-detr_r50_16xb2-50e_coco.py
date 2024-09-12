@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/open-mmlab/mmdetection/blob/main/configs/deformable_detr/
 # deformable-detr-refine_r50_16xb2-50e_coco.py
 
@@ -90,7 +87,8 @@ model = dict(
 # from the default setting in mmdet.
 train_pipeline = [
     dict(
-        type="LoadImageFromFile", backend_args={{_base_.backend_args}}  # type: ignore
+        type="LoadImageFromFile",
+        backend_args={{_base_.backend_args}},  # type: ignore
     ),
     dict(type="LoadAnnotations", with_bbox=True),
     dict(type="RandomFlip", prob=0.5),

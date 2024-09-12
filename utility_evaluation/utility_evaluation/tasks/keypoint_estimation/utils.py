@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/microsoft/human-pose-estimation.pytorch
 
 import math
@@ -63,7 +60,6 @@ def get_affine_transform(
 
 
 def _box2cs(box, image_width, image_height, fmt="xyxy"):
-
     if fmt == "xyxy":
         x, y, x_max, y_max = box[:4]
         w = x_max - x

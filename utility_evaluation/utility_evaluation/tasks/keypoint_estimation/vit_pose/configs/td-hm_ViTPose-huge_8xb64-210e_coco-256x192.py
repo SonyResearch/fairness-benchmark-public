@@ -1,4 +1,4 @@
-# Source from:
+# Source:
 # https://github.com/open-mmlab/mmpose/blob/main/configs/
 # body_2d_keypoint/topdown_heatmap/coco/td-hm_ViTPose-huge_8xb64-210e_coco-256x192.py
 

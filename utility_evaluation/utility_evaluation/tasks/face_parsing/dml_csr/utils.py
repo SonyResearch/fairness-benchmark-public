@@ -1,6 +1,3 @@
-# Copyright (c) Sony AI Inc.
-# All rights reserved.
-
 # Source: https://github.com/deepinsight/insightface/blob/
 # fc622003d5410a64c96024563d7a093b2a55487c/parsing/dml_csr/utils/transforms.py
 
