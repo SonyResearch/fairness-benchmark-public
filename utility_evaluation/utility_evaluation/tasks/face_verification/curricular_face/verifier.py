@@ -1,4 +1,4 @@
-# Copyright (c) Sony AI Inc.
+# ©2024 Sony AI America, Inc.
 # All rights reserved.
 
 import os
@@ -45,7 +45,6 @@ def curricular_face_model(
         "model_weights/face_verification/curricular_face",
         "CurricularFace_Backbone.pth",
     )
-
 
     if os.path.exists(model_weights_file_path):
         try:

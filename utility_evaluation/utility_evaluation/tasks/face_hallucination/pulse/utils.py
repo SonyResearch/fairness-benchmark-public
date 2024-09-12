@@ -1,4 +1,4 @@
-# Copyright (c) Sony AI Inc.
+# ©2024 Sony AI America, Inc.
 # All rights reserved.
 
 import numpy as np

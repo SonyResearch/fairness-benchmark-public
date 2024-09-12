@@ -1,4 +1,4 @@
-# Copyright (c) Sony AI Inc.
+# ©2024 Sony AI America, Inc.
 # All rights reserved.
 
 import os
@@ -322,7 +322,6 @@ def _generate_negative_pairs(start, end, persons, filepaths):
 
 
 def get_negative_pairs(subset_df, filepath_col, person_col, n_pairs):
-
     filepaths = subset_df[filepath_col].values
     persons = subset_df[person_col].values
 

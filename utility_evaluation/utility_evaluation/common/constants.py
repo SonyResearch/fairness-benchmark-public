@@ -1,6 +1,5 @@
-# Copyright (c) Sony AI Inc.
+# ©2024 Sony AI America, Inc.
 # All rights reserved.
-
 
 
 # Used for test / debug purposes.
@@ -16,4 +15,3 @@ RESULTS_SCORES_FILENAME: str = (
 )
 INTERSECTIONAL_RESULTS_FILENAME: str = "intersectional_results.json"
 INTERSECTIONAL_RESULTS_LATEX_FILENAME: str = "intersectional_results.tex"
-

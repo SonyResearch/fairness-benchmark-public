@@ -1,4 +1,4 @@
-# Copyright (c) Sony AI Inc.
+# ©2024 Sony AI America, Inc.
 # All rights reserved.
 
 import os
@@ -18,14 +18,11 @@ from utility_evaluation.datasets.fhibe_common import download_fhibe_helper
 from utility_evaluation.common.utils import read_csv_from_s3
 
 
-
 def eval_custom(x):
     if isinstance(x, str):
         return eval(x)
     elif isinstance(x, list):
         return x
-
-
 
 
 class FHIBEFaceEval:

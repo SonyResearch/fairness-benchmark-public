@@ -1,4 +1,4 @@
-# Copyright (c) Sony AI Inc.
+# ©2024 Sony AI America, Inc.
 # All rights reserved.
 
 import itertools
@@ -227,9 +227,7 @@ def create_intersectional_results_table(
         )
 
         result_per_class = {
-            ", ".join(column_combination_list)
-            + ", "
-            + class_name: {
+            ", ".join(column_combination_list) + ", " + class_name: {
                 "cum_score": 0.0,
                 "count": 0,
             }

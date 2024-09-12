@@ -1,4 +1,4 @@
-# Copyright (c) Sony AI Inc.
+# ©2024 Sony AI America, Inc.
 # All rights reserved.
 
 import os
@@ -111,7 +111,6 @@ def run_gpen_model(
     ) as pbar:
         with torch.no_grad():
             for _, batch in enumerate(dataset_loader):
-
                 high_res_images = model(batch["images"].cuda())[0].cpu()
                 pbar.update(high_res_images.shape[0])
 

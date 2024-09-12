@@ -1,4 +1,4 @@
-# Copyright (c) Sony AI Inc.
+# ©2024 Sony AI America, Inc.
 # All rights reserved.
 
 import os
@@ -28,7 +28,6 @@ Image.MAX_IMAGE_PIXELS = None
 NUM_CPUS = min(32, os.cpu_count())
 
 DATASET_NAME: str = "fhibe"
-
 
 
 class FHIBEEval:

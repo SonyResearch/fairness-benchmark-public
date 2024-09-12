@@ -1,4 +1,4 @@
-# Copyright (c) Sony AI Inc.
+# ©2024 Sony AI America, Inc.
 # All rights reserved.
 
 import os
@@ -187,10 +187,12 @@ def run_restyle(
 
                 y_hat, latent = None, None
                 results_batch = {
-                    idx: [] for idx in range(inputs.shape[0])  # type: ignore
+                    idx: []
+                    for idx in range(inputs.shape[0])  # type: ignore
                 }
                 results_latent = {
-                    idx: [] for idx in range(inputs.shape[0])  # type: ignore
+                    idx: []
+                    for idx in range(inputs.shape[0])  # type: ignore
                 }
 
                 for iter in range(n_iters_per_batch):
