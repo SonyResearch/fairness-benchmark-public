@@ -101,7 +101,6 @@ def face_verification_evaluation(
             save_json_filepath=model_outputs_filepath,
             img_filepaths=img_filepaths,
             aligned_img_filepaths=aligned_filepaths,
-            aligned=aligned,
             batch_size=128,
             num_workers=8,
             cuda=True,
