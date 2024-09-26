@@ -13,7 +13,6 @@ from itertools import chain
 from tqdm.contrib.concurrent import process_map
 
 from typing import Union, Tuple
-from utility_evaluation.common.constants import FHIBE_LATEST_IMAGE_LIST
 from utility_evaluation.datasets.fhibe_common import download_fhibe_helper
 from utility_evaluation.common.utils import read_csv_from_s3
 
@@ -35,8 +34,6 @@ class FHIBEFaceEval:
         intersectional_column_names: list = None,
         age_buckets: bool = True,
     ) -> None:
-        # internal use -- keep track of versions.
-        self._image_list_file = FHIBE_LATEST_IMAGE_LIST
         self.dataframe = dataframe
         self._aligned = aligned
         self.data_dir = data_dir
@@ -176,7 +173,3 @@ class FHIBEFaceEval:
     @property
     def is_aligned(self):
         return self._aligned
-
-    @property
-    def image_filelist(self) -> str:
-        return self._image_list_file
