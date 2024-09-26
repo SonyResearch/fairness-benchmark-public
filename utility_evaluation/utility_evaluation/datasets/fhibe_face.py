@@ -15,6 +15,7 @@ class FHIBEFaceEval:
     def __init__(
         self,
         dataframe: pd.DataFrame,
+        dataset_name: str,
         aligned: bool,
         data_dir: str,
         processed_data_dir: str,
@@ -22,6 +23,7 @@ class FHIBEFaceEval:
         age_buckets: bool = True,
     ) -> None:
         self.dataframe = dataframe
+        self.dataset_name = dataset_name
         self._aligned = aligned
         self.data_dir = data_dir
         self.processed_data_dir = processed_data_dir
