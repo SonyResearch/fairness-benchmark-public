@@ -54,9 +54,35 @@ def get_evaluation_API(
             dataset_base = "fhibe_face"
         else:
             dataset_base = "fhibe"
-
     else:
         raise NotImplementedError(f"{dataset_name} is not supported.")
+
+    dataframe = pd.read_csv(
+        os.path.join(processed_data_dir, dataset_name, f"{dataset_name}.csv")
+    )
+
+    if use_mini_dataset:
+        dataframe = dataframe.sample(
+            n=MINI_DATASET_SIZE,
+            random_state=DEFAULT_RANDOM_STATE,
+        ).reset_index()
+    
+    if dataset_base == "fhibe":
+        evalAPI = FHIBEEval(
+            dataframe=dataframe,
+            age_buckets=age_buckets,
+            intersectional_column_names=intersectional_column_names,
+        )
+    
+    elif dataset_base == "fhibe_face":
+        evalAPI = FHIBEFaceEval(
+            dataframe=dataframe,
+            aligned="align" in dataset_name,
+            data_dir=data_dir,
+            processed_data_dir=processed_data_dir,
+            age_buckets=age_buckets,
+            intersectional_column_names=intersectional_column_names,
+        )
 
     return evalAPI
 
