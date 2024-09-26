@@ -1,20 +1,7 @@
 # ©2024 Sony AI America, Inc.
 # All rights reserved.
 
-import os
-import cv2
-import json
-import shutil
 import pandas as pd
-import numpy as np
-
-from tqdm import tqdm
-from itertools import chain
-from tqdm.contrib.concurrent import process_map
-
-from typing import Union, Tuple
-from utility_evaluation.datasets.fhibe_common import download_fhibe_helper
-from utility_evaluation.common.utils import read_csv_from_s3
 
 
 def eval_custom(x):
