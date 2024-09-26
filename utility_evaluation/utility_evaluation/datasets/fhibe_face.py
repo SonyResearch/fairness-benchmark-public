@@ -24,7 +24,6 @@ class FHIBEFaceEval:
     ) -> None:
         self.dataframe = dataframe
         self.dataset_name = dataset_name
-        self._aligned = aligned
         self.data_dir = data_dir
         self.processed_data_dir = processed_data_dir
         self.intersectional_column_names = intersectional_column_names
@@ -93,15 +92,15 @@ class FHIBEFaceEval:
         if self.age_buckets:
             dataframe = self._get_age_buckets(dataframe)
 
-        if not self._aligned:
-            pattern = rf"{self.data_dir}/fhibe[^/]*/"
-            replacement = f"{self.processed_data_dir}/{self.dataset_name}/"
-            
-            aligned_filepaths = [
-                re.sub(pattern, replacement, original_path)
-                for original_path in dataframe["filepath"]
-            ]
-            dataframe["aligned_filepath"] = aligned_filepaths
+        # Specify where aligned images are stored
+        pattern = rf"{self.data_dir}/fhibe[^/]*/"
+        replacement = f"{self.processed_data_dir}/{self.dataset_name}/"
+        
+        aligned_filepaths = [
+            re.sub(pattern, replacement, original_path)
+            for original_path in dataframe["filepath"]
+        ]
+        dataframe["aligned_filepath"] = aligned_filepaths
 
         return dataframe, img_filepaths
 
@@ -113,12 +112,15 @@ class FHIBEFaceEval:
         if self.age_buckets:
             dataframe = self._get_age_buckets(dataframe)
 
-        if not self._aligned:
-            aligned_filepaths = [
-                original_path.replace(self.data_dir, self.processed_data_dir)
-                for original_path in dataframe["filepath"]
-            ]
-            dataframe["aligned_filepath"] = aligned_filepaths
+        # Specify where aligned images are stored
+        pattern = rf"{self.data_dir}/fhibe[^/]*/"
+        replacement = f"{self.processed_data_dir}/{self.dataset_name}/"
+        
+        aligned_filepaths = [
+            re.sub(pattern, replacement, original_path)
+            for original_path in dataframe["filepath"]
+        ]
+        dataframe["aligned_filepath"] = aligned_filepaths
 
         encoded_filepaths = [
             original_path.replace(self.data_dir, self.processed_data_dir)
@@ -137,12 +139,16 @@ class FHIBEFaceEval:
         if self.age_buckets:
             dataframe = self._get_age_buckets(dataframe)
 
-        if not self._aligned:
-            aligned_filepaths = [
-                original_path.replace(self.data_dir, self.processed_data_dir)
-                for original_path in dataframe["filepath"]
-            ]
-            dataframe["aligned_filepath"] = aligned_filepaths
+        # Specify where aligned images are stored
+        pattern = rf"{self.data_dir}/fhibe[^/]*/"
+        replacement = f"{self.processed_data_dir}/{self.dataset_name}/"
+        
+        aligned_filepaths = [
+            re.sub(pattern, replacement, original_path)
+            for original_path in dataframe["filepath"]
+        ]
+        dataframe["aligned_filepath"] = aligned_filepaths
+        
         return dataframe, img_filepaths
 
     def _get_age_buckets(self, dataframe):
@@ -162,6 +168,3 @@ class FHIBEFaceEval:
     def _get_intersectional_names(self):
         return self.intersectional_column_names
 
-    @property
-    def is_aligned(self):
-        return self._aligned
