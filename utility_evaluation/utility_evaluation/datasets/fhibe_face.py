@@ -2,7 +2,7 @@
 # All rights reserved.
 
 import pandas as pd
-
+import re
 
 def eval_custom(x):
     if isinstance(x, str):
@@ -94,8 +94,11 @@ class FHIBEFaceEval:
             dataframe = self._get_age_buckets(dataframe)
 
         if not self._aligned:
+            pattern = rf"{self.data_dir}/fhibe[^/]*/"
+            replacement = f"{self.processed_data_dir}/{self.dataset_name}/"
+            
             aligned_filepaths = [
-                original_path.replace(self.data_dir, self.processed_data_dir)
+                re.sub(pattern, replacement, original_path)
                 for original_path in dataframe["filepath"]
             ]
             dataframe["aligned_filepath"] = aligned_filepaths
