@@ -82,7 +82,7 @@ def face_verification_evaluation(
     aligned_filepaths = [
         aligned_filepath.replace(
             f"/{dataset_name}/",
-            f"/{dataset_name}/{model_name}_aligned/",
+            f"/{dataset_name}/aligned_{task_name}_{model_name}",
         )
         for aligned_filepath in annotations_dataframe["aligned_filepath"]
     ]
