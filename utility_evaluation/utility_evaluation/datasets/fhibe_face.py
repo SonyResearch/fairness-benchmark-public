@@ -76,7 +76,7 @@ class FHIBEFaceEval:
         dataframe = self.dataframe.copy(deep=True)
 
         if drop_two_subjects:
-            dataframe = dataframe.loc[~dataframe["multiple_subjects"]]
+            dataframe = dataframe.loc[dataframe["multiple_subjects"] == 0]
 
         dataframe["person"] = dataframe["subject_id"]
         dataframe.reset_index(inplace=True, drop=True)
