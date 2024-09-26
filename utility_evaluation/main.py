@@ -77,6 +77,7 @@ def get_evaluation_API(
     elif dataset_base == "fhibe_face":
         evalAPI = FHIBEFaceEval(
             dataframe=dataframe,
+            dataset_name=dataset_name,
             aligned="align" in dataset_name,
             data_dir=data_dir,
             processed_data_dir=processed_data_dir,
