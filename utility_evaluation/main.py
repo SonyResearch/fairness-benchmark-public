@@ -256,9 +256,6 @@ def main(
                     dataset_dir = os.path.join(results_dir, task_name, dataset_name)
                     os.makedirs(dataset_dir, exist_ok=True)
 
-                    with open(os.path.join(dataset_dir, "fhibe_version.txt"), "w") as f:
-                        f.write(f"FHIBE Version: {evalAPI.image_filelist}")
-
                 EVAL_TASKS[task_name]["eval_func"](
                     annotations_dataframe=annotations_dataframe.copy(deep=True),
                     model_name=model_name,
