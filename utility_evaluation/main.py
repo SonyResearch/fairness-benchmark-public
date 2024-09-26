@@ -223,19 +223,10 @@ def main(
                     "aligned": evalAPI.is_aligned,
                 }
             elif task_name == "face_verification":
-                # Hardcode to _aligned=False
-                _aligned = evalAPI._aligned
-                evalAPI._aligned = False
-
                 annotations_dataframe, img_filepaths = (
                     evalAPI.prepare_face_verification()
                 )
-                other_args = {
-                    "aligned": evalAPI.is_aligned,
-                }
-
-                # Revert hardcoding
-                evalAPI._aligned = _aligned
+                other_args = {}
 
             elif task_name == "face_hallucination":
                 annotations_dataframe, img_filepaths = (
