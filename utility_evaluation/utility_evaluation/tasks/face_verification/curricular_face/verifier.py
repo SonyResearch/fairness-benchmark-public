@@ -66,7 +66,6 @@ def run_curricular_face(
     save_json_filepath: str,
     img_filepaths: List[str],
     aligned_img_filepaths: List[str],
-    aligned: bool,
     batch_size: int = 128,
     num_workers: int = 8,
     cuda: bool = True,
@@ -78,7 +77,6 @@ def run_curricular_face(
             detector.
         img_filepaths (List[str]): List of image filepaths.
         aligned_img_filepaths (List[str]): List of aligned image filepaths.
-        aligned (bool): Flag to indicate if the images are already aligned
         batch_size (int): Batch size.
         cuda (bool): If True model is moved to cuda device.
 
@@ -93,15 +91,12 @@ def run_curricular_face(
 
     model = curricular_face_model(cuda=cuda)
 
-    if aligned:
-        success = [True for _ in aligned_img_filepaths]
-    else:
-        success = align_faces(
-            img_filepaths=img_filepaths,
-            aligned_img_filepaths=aligned_img_filepaths,
-            crop_size=112,
-            cuda=cuda,
-        )
+    success = align_faces(
+        img_filepaths=img_filepaths,
+        aligned_img_filepaths=aligned_img_filepaths,
+        crop_size=112,
+        cuda=cuda,
+    )
 
     success_aligned_img_filepaths = [
         filepath for exists, filepath in zip(success, aligned_img_filepaths) if exists
