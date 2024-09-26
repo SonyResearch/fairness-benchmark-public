@@ -46,7 +46,6 @@ def face_verification_evaluation(
     dataset_name: str,
     img_filepaths: list,
     intersectional_column_names: list,
-    aligned: bool,
     results_dir: str,
     load_model_outputs_from_file: bool = False,
     load_iou_threshold_results_from_file: bool = False,
@@ -58,7 +57,6 @@ def face_verification_evaluation(
     :param dataset_name: The dataset under evaluation
     :param img_filepaths: List with the imagefilapths to evaluate
     :param intersectional_column_names: Column names combinations in the dataframe for which to compute the evaluation scores
-    :param aligned: Indicates whether the faces are already aligned or not
     :param results_dir: Directory for storing the generated results, defaults to "results"
     :param from_file_results: Whether to load already computed results from file, defaults to False
     :raises NotImplementedError: Raised if a model_name is not supported
@@ -81,16 +79,13 @@ def face_verification_evaluation(
         current_results_dir, INTERSECTIONAL_RESULTS_LATEX_FILENAME
     )
 
-    if aligned:
-        aligned_filepaths = img_filepaths
-    else:
-        aligned_filepaths = [
-            aligned_filepath.replace(
-                f"/{dataset_name}/",
-                f"/{dataset_name}/{model_name}_aligned/",
-            )
-            for aligned_filepath in annotations_dataframe["aligned_filepath"]
-        ]
+    aligned_filepaths = [
+        aligned_filepath.replace(
+            f"/{dataset_name}/",
+            f"/{dataset_name}/{model_name}_aligned/",
+        )
+        for aligned_filepath in annotations_dataframe["aligned_filepath"]
+    ]
 
     model_outputs = None
 
