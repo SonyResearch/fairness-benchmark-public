@@ -1,6 +1,7 @@
 # ©2024 Sony AI America, Inc.
 # All rights reserved.
 
+import os
 import torch
 
 from utility_evaluation.common.utils import create_folders
@@ -51,19 +52,38 @@ def align_faces(
                 batch_images = batch["images"]
                 batch_filepaths = batch["image_paths"]
 
-                detected_faces = detector(
-                    batch_images,
-                    save_path=aligned_img_filepaths[idx : idx + len(batch_filepaths)],
-                    return_prob=False,
-                )
-
-                for face_i, face in enumerate(detected_faces):
-                    if face is None:
-                        success.append(False)
-                        continue
+                already_aligned_idx = []
+                to_align_idx = []
+                for align_idx, aligned_img_filepath in enumerate(aligned_img_filepaths[idx : idx + len(batch_filepaths)]):
+                    if os.path.isfile(aligned_img_filepath):
+                        already_aligned_idx.append(align_idx)
                     else:
+                        to_align_idx.append(align_idx)
+                
+                if len(to_align_idx) == 0:
+                    for _ in to_align_idx:
                         success.append(True)
+                else:
+                    aligned_img_filepaths_batch = aligned_img_filepaths[idx : idx + len(batch_filepaths)]
+                    detected_faces = detector(
+                        [batch_images[i] for i in to_align_idx],
+                        save_path=[aligned_img_filepaths_batch[i] for i in to_align_idx],
+                        return_prob=False,
+                    )
 
+                    local_success = len(batch_images) * [False]
+                    for i in already_aligned_idx:
+                        local_success[i] = True
+                    
+                    for face, i in zip(detected_faces, to_align_idx):
+                        if face is None:
+                            local_success[i] = False
+                            continue
+                        else:
+                            local_success[i] = True
+                    
+                    success += local_success
+                    
                 idx += len(batch_filepaths)
                 pbar.update(len(batch_filepaths))
     return success
