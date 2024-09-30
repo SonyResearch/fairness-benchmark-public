@@ -218,10 +218,10 @@ def main(
                     "prediction_change_map": prediction_change_map,
                 }
             elif task_name == "face_encoding":
-                annotations_dataframe, img_filepaths = evalAPI.prepare_face_encoding()
-                other_args = {
-                    "aligned": evalAPI.is_aligned,
-                }
+                annotations_dataframe, img_filepaths = (
+                    evalAPI.prepare_face_encoding()
+                )
+                other_args = {}
             elif task_name == "face_verification":
                 annotations_dataframe, img_filepaths = (
                     evalAPI.prepare_face_verification()
