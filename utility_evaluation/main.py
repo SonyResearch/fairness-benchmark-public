@@ -221,7 +221,9 @@ def main(
                 annotations_dataframe, img_filepaths = (
                     evalAPI.prepare_face_encoding()
                 )
-                other_args = {}
+                other_args = {
+                    "aligned": evalAPI.is_aligned,
+                }
             elif task_name == "face_verification":
                 annotations_dataframe, img_filepaths = (
                     evalAPI.prepare_face_verification()
