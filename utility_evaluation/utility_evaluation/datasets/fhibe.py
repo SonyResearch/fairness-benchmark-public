@@ -30,6 +30,128 @@ NUM_CPUS = min(32, os.cpu_count())
 DATASET_NAME: str = "fhibe"
 
 
+def _get_img_masks(args: tuple) -> Union[dict, np.array, str]:
+    """Given a list of segments it converts them to binary masks
+
+    :param args tuple, consisting of:
+        - segments: Union[str, list], list of segments containing x, y coordinates
+            (or string containing the list; str param will be deprecated)
+        - image_height: int
+        - image_width: int
+        - person_only: bool, Whether to return only the whole person mask, defaults to False
+        - toRLE: bool, Whether to encode the mask using RLE, defaults to False
+    :return: - Either a dictionary with all mask categories and their associated masks
+             - Or a signle binary mask (for person_only=True)
+             - Or a string encoded using RLE (for person_only=True)
+    """
+    # this is needed because process_map calls _get_img_masks on iterable of tuples.
+    segments, image_height, image_width, person_only, toRLE = args
+
+    # TODO: get rid of eval, keep only list.
+    if isinstance(segments, str):
+        segments = eval(segments)
+
+    masks = {"person_mask": np.zeros((image_height, image_width), dtype=np.uint8)}
+
+    canvas = np.zeros((image_height, image_width), dtype=np.uint8)
+    for seg in segments:
+        points = np.array([[int(p["x"]), int(p["y"])] for p in seg["polygon"]])
+        cv2.fillPoly(canvas, pts=[points], color=1)
+
+        masks["person_mask"] = np.logical_or(canvas, masks["person_mask"]).astype(
+            np.uint8
+        )
+
+        if not person_only:
+            segm_name = seg["class_name"]
+            if segm_name not in masks:
+                masks[segm_name] = np.zeros((image_height, image_width), dtype=np.uint8)
+            masks[segm_name] = np.logical_or(canvas, masks[segm_name]).astype(np.uint8)
+
+        canvas = 0 * canvas
+
+    if person_only:
+        if toRLE:
+            masks["person_mask"] = encode(
+                np.asfortranarray(np.array(masks["person_mask"]))
+            )
+        return masks["person_mask"]
+
+    if toRLE:
+        masks = {
+            key: encode(np.asfortranarray(np.array(m))) for key, m in masks.items()
+        }
+    return masks
+
+
+def get_person_segments_area(args) -> int:
+    segments, image_height, image_width = args
+    person_only = True
+    toRLE = True
+    rle_person_mask = _get_img_masks(
+        (segments, image_height, image_width, person_only, toRLE)
+    )
+    return get_rle_mask_area(rle_person_mask)
+
+
+def covert_keypoints_to_COCO_format(fhibe_kps: Union[dict, str]) -> list:
+    """Converts FHIBE keypoints to COCO format
+
+    :param fhibe_kps: Dictionary containing the FHIBE keypoints
+    :return: A list containing triplets of [x,y,visibility]
+    """
+    # COCO_kps = [
+    #     "nose","left_eye","right_eye","left_ear","right_ear",
+    #     "left_shoulder","right_shoulder","left_elbow","right_elbow",
+    #     "left_wrist","right_wrist","left_hip","right_hip",
+    #     "left_knee","right_knee","left_ankle","right_ankle"
+    # ]
+
+    def _update_visibility(kp):
+        kp[-1] = int(kp[-1])
+        if kp[-1] == 1:
+            kp[-1] = 2
+        return kp
+
+    # Keypoints that exist both in FHIBE and COCO
+    FHIBE_common_kps = [
+        "Nose",
+        "Left eye",
+        "Right eye",
+        "Left ear",
+        "Right ear",
+        "Left shoulder",
+        "Right shoulder",
+        "Left elbow",
+        "Right elbow",
+        "Left wrist",
+        "Right wrist",
+        "Left hip",
+        "Right hip",
+        "Left knee",
+        "Right knee",
+        "Left ankle",
+        "Right ankle",
+    ]
+
+    # Initialize everything to 0 visibility
+    FHIBE_common_kps_dict = {k: [0, 0, 0] for k in FHIBE_common_kps}
+
+    if isinstance(fhibe_kps, str):
+        fhibe_kps = eval(fhibe_kps)
+
+    # Update the keypoints in COCO format, based on the values of the input dict
+    _ = [
+        FHIBE_common_kps_dict.update({k.split(". ")[-1]: _update_visibility(v)})
+        for k, v in fhibe_kps.items()
+        if k.split(". ")[-1] in FHIBE_common_kps
+    ]
+
+    # Convert everything to a list of triplets [x,y,visibility]
+    final_kps = np.array(list(FHIBE_common_kps_dict.values()), dtype="object")
+    return final_kps.flatten().tolist()
+
+
 class FHIBEEval:
     def __init__(
         self,
