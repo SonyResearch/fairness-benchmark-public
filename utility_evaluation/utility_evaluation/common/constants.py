@@ -4,7 +4,7 @@
 
 # Used for test / debug purposes.
 # Keep the first n rows in the dataframe.
-MINI_DATASET_SIZE: int = 150
+MINI_DATASET_SIZE: int = 400
 DEFAULT_RANDOM_STATE: int = 42
 
 MODEL_OUTPUT_FILENAME: str = "model_outputs.json"
