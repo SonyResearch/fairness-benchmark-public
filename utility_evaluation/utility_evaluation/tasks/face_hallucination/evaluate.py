@@ -101,6 +101,15 @@ def face_hallucination_evaluation(
         )
         raise NotImplementedError("Input face images must be aligned. The task does not have a face-alignment implementation yet.")
 
+    # prepare super-resolution filepaths
+    super_resolution_filepaths = [
+        encoded_filepath.replace(
+            f"/{dataset_name}/",
+            f"/{dataset_name}/super_resolution_{task_name}_{model_name}/",
+        )
+        for encoded_filepath in annotations_dataframe["super_resolution_filepath"]
+    ]
+    
     # if the file does not exist, flip the flag
     previous_value = load_model_outputs_from_file
     load_model_outputs_from_file &= os.path.isfile(model_outputs_filepath)
@@ -121,6 +130,7 @@ def face_hallucination_evaluation(
         model_outputs = RUN_MODEL_FUNCTIONS[model_name](
             save_json_filepath=model_outputs_filepath,
             img_filepaths=aligned_filepaths,
+            super_resolution_filepaths=super_resolution_filepaths
         )
         print(f"Saved model outputs to: {model_outputs_filepath}")
 
