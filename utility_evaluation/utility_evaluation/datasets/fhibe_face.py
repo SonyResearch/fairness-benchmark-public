@@ -24,6 +24,7 @@ class FHIBEFaceEval:
     ) -> None:
         self.dataframe = dataframe
         self.dataset_name = dataset_name
+        self._aligned = aligned
         self.data_dir = data_dir
         self.processed_data_dir = processed_data_dir
         self.intersectional_column_names = intersectional_column_names
@@ -168,3 +169,6 @@ class FHIBEFaceEval:
     def _get_intersectional_names(self):
         return self.intersectional_column_names
 
+    @property
+    def is_aligned(self):
+        return self._aligned
