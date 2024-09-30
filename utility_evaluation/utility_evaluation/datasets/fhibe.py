@@ -37,8 +37,6 @@ class FHIBEEval:
         intersectional_column_names: Optional[tuple[str, ...]] = None,
         age_buckets: bool = True,
     ) -> None:
-        # internal use only
-        self._image_list_file = FHIBE_LATEST_IMAGE_LIST
         self.dataframe = dataframe
         self._intersectional_column_names = intersectional_column_names
         self.age_buckets = age_buckets
@@ -241,10 +239,6 @@ class FHIBEEval:
     @property
     def intersectional_column_names(self):
         return self._intersectional_column_names
-
-    @property
-    def image_filelist(self) -> str:
-        return self._image_list_file
 
     @staticmethod
     def _face_area(list_of_face_bboxes):
