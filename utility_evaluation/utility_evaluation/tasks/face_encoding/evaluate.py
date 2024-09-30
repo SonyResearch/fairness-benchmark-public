@@ -42,6 +42,7 @@ def face_encoding_evaluation(
     dataset_name: str,
     img_filepaths: list,
     intersectional_column_names: list,
+    aligned: bool,
     results_dir: str = "results",
     load_model_outputs_from_file: bool = False,
     load_iou_threshold_results_from_file: bool = False,
@@ -53,6 +54,7 @@ def face_encoding_evaluation(
     :param dataset_name: The dataset under evaluation
     :param img_filepaths: List with the imagefilapths to evaluate
     :param intersectional_column_names: Column names combinations in the dataframe for which to compute the evaluation scores
+    :param aligned: Indicates whether the faces are already aligned or not
     :param results_dir: Directory for storing the generated results, defaults to "results"
 
     :raises NotImplementedError: Raised if a model_name is not supported
@@ -89,13 +91,19 @@ def face_encoding_evaluation(
         )
 
     # prepare aligned_filepaths
-    aligned_filepaths = [
-        aligned_filepath.replace(
-            f"/{dataset_name}/",
-            f"/{dataset_name}/aligned_{task_name}_{align_method}/",
+    if aligned:
+        aligned_filepaths = img_filepaths
+    else:
+        aligned_filepaths = [
+            aligned_filepath.replace(
+                f"/{dataset_name}/",
+                f"/{dataset_name}/aligned_{task_name}_{align_method}/",
+            )
+            for aligned_filepath in annotations_dataframe["aligned_filepath"]
+        ]
+        print(
+            f"aligned_filepaths are converted from {dataset_name}/ to {dataset_name}/aligned_{task_name}_{align_method}/"
         )
-        for aligned_filepath in annotations_dataframe["aligned_filepath"]
-    ]
 
     # prepare encoded filepaths
     encoded_filepaths = [
