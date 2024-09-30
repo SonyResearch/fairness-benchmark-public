@@ -152,6 +152,12 @@ class FHIBEFaceEval:
             ]
             dataframe["aligned_filepath"] = aligned_filepaths
         
+        super_resolution_filepaths = [
+            re.sub(pattern, replacement, original_path)
+            for original_path in dataframe["filepath"]
+        ]
+        dataframe["super_resolution_filepath"] = super_resolution_filepaths
+        
         return dataframe, img_filepaths
 
     def _get_age_buckets(self, dataframe):
