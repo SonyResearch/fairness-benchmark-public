@@ -91,7 +91,7 @@ def face_hallucination_evaluation(
         aligned_filepaths = [
             aligned_filepath.replace(
                 f"/{dataset_name}/",
-                f"/{dataset_name}/{model_name}_aligned/",
+                f"/{dataset_name}/aligned_{task_name}_{model_name}/",
             )
             for aligned_filepath in annotations_dataframe["aligned_filepath"]
         ]
@@ -99,6 +99,7 @@ def face_hallucination_evaluation(
             f"Dataset={dataset_name} is not aligned. "
             + f"aligned_filepaths are converted from {dataset_name}/ to {dataset_name}/{model_name}_aligned/"
         )
+        raise NotImplementedError("Input face images must be aligned. The task does not have a face-alignment implementation yet.")
 
     # if the file does not exist, flip the flag
     previous_value = load_model_outputs_from_file
