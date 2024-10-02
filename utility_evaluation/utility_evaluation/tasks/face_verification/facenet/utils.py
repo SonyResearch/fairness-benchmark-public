@@ -53,16 +53,25 @@ def align_faces(
                 batch_filepaths = batch["image_paths"]
 
                 already_aligned_idx = []
+                failed_to_align_idx = []
                 to_align_idx = []
                 for align_idx, aligned_img_filepath in enumerate(aligned_img_filepaths[idx : idx + len(batch_filepaths)]):
                     if os.path.isfile(aligned_img_filepath):
                         already_aligned_idx.append(align_idx)
+                    elif os.path.isdir(aligned_img_filepath):
+                        failed_to_align_idx.append(align_idx)
                     else:
                         to_align_idx.append(align_idx)
                 
                 if len(to_align_idx) == 0:
-                    for _ in to_align_idx:
-                        success.append(True)
+                    if len(failed_to_align_idx) == 0:
+                        for _ in to_align_idx:
+                            success.append(True)
+                    else:
+                        local_success = len(batch_images) * [True]
+                        for failed_idx in failed_to_align_idx:
+                            local_success[failed_idx] = False
+                        success += local_success
                 else:
                     aligned_img_filepaths_batch = aligned_img_filepaths[idx : idx + len(batch_filepaths)]
                     detected_faces = detector(
@@ -78,6 +87,7 @@ def align_faces(
                     for face, i in zip(detected_faces, to_align_idx):
                         if face is None:
                             local_success[i] = False
+                            os.makedirs(os.path.dirname(aligned_img_filepaths_batch[i]), exist_ok=True)
                             continue
                         else:
                             local_success[i] = True

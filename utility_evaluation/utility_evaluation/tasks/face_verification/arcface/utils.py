@@ -340,20 +340,26 @@ def align_faces(
             if os.path.isfile(aligned_img_filepath):
                 success.append(True)
                 continue
-
+            
+            if os.path.isdir(os.path.dirname(aligned_img_filepath)):
+                success.append(False)
+            
             try:
                 img = Image.open(img_filepath).convert("RGB")
             except (FileNotFoundError, UnidentifiedImageError):
                 success.append(False)
+                os.makedirs(os.path.dirname(aligned_img_filepath), exist_ok=True)
                 continue
 
             _, landmarks = detector.detect_faces(img)  # type: ignore
 
             if landmarks is None:
                 success.append(False)
+                os.makedirs(os.path.dirname(aligned_img_filepath), exist_ok=True)
                 continue
             elif len(landmarks) == 0:
                 success.append(False)
+                os.makedirs(os.path.dirname(aligned_img_filepath), exist_ok=True)
                 continue
 
             facial5points = [[landmarks[0][j], landmarks[0][j + 5]] for j in range(5)]
