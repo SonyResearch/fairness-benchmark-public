@@ -147,21 +147,21 @@ def face_hallucination_evaluation(
         scores = read_json_file(scores_results_filepath)
         print(f"Loaded scores dict (LPIPS) from: {scores_results_filepath}")
 
-    intersectional_results_df = create_intersectional_results_table(
-        all_evaluation_results=scores,
-        annotation_dataframe=annotations_dataframe,
-        column_names=intersectional_column_names,
-        save_json_filepath=intersectional_results_filepath,
-    )
-    # Write the LaTeX code to a .tex file
-    save_df_to_latex(
-        df=intersectional_results_df,
-        path=intersectional_results_latex_filepath,
-        index=False,
-    )
-    print(f"Intersectional columns: {intersectional_column_names}")
-    print(f"Saved intersectional results to: {intersectional_results_filepath}")
-    print(f"Saved latex code to: {intersectional_results_latex_filepath}")
+    # intersectional_results_df = create_intersectional_results_table(
+    #     all_evaluation_results=scores,
+    #     annotation_dataframe=annotations_dataframe,
+    #     column_names=intersectional_column_names,
+    #     save_json_filepath=intersectional_results_filepath,
+    # )
+    # # Write the LaTeX code to a .tex file
+    # save_df_to_latex(
+    #     df=intersectional_results_df,
+    #     path=intersectional_results_latex_filepath,
+    #     index=False,
+    # )
+    # print(f"Intersectional columns: {intersectional_column_names}")
+    # print(f"Saved intersectional results to: {intersectional_results_filepath}")
+    # print(f"Saved latex code to: {intersectional_results_latex_filepath}")
 
 
 def calculate_face_hallucination_scores(
