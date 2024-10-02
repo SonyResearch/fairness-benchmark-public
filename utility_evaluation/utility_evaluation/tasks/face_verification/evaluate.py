@@ -113,23 +113,6 @@ def face_verification_evaluation(
     if model_outputs is None:
         raise ValueError("model_outputs is None")
 
-    # # Keep commented until we fix the pairs.
-    # intersectional_results_df = create_intersectional_results_table(
-    #     model_outputs=model_outputs,
-    #     aligned_filepaths=aligned_filepaths,
-    #     annotations_dataframe=annotations_dataframe,
-    #     column_names=intersectional_column_names,
-    #     save_json_filepath=intersectional_results_filepath,
-    # )
-    # # Write the LaTeX code to a .tex file
-    # save_df_to_latex(
-    #     df=intersectional_results_df,
-    #     path=intersectional_results_latex_filepath,
-    #     index=False,
-    # )
-    # print(f"Intersectional columns: {intersectional_column_names}")
-    # print(f"Saved intersectional results to: {intersectional_results_filepath}")
-    # print(f"Saved latex code to: {intersectional_results_latex_filepath}")
 
 
 def calculate_roc(

@@ -147,23 +147,6 @@ def face_encoding_evaluation(
             f"Loaded scores dict (LPIPS, PSNR, CurricularFace Embedding Similarity) from: {scores_results_filepath}"
         )
 
-    # intersectional_results_df = create_intersectional_results_table(
-    #     scores=scores,
-    #     annotations_dataframe=annotations_dataframe,
-    #     column_names=intersectional_column_names,
-    #     save_json_filepath=intersectional_results_filepath,
-    # )
-    # # Write the LaTeX code to a .tex file
-    # save_df_to_latex(
-    #     df=intersectional_results_df,
-    #     path=intersectional_results_latex_filepath,
-    #     index=False,
-    # )
-    # print(f"Intersectional columns: {intersectional_column_names}")
-    # print(f"Saved intersectional results to: {intersectional_results_filepath}")
-    # print(f"Saved latex code to: {intersectional_results_latex_filepath}")
-
-
 def cal_face_encoding_scores(
     filepaths: List[str],
     aligned_filepaths: List[str],

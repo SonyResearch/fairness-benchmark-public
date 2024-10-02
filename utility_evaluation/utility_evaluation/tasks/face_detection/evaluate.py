@@ -120,25 +120,6 @@ def face_detection_evaluation(
         )
         print(f"Saved IoU results to: {threshold_results_filepath}")
 
-    # detections = read_json_file(threshold_results_filepath)
-    # print(f"Loaded IoU results from: {threshold_results_filepath}")
-
-    # intersectional_results_df = create_intersectional_results_table(
-    #     detections=detections,
-    #     annotations_dataframe=annotations_dataframe,
-    #     column_names=intersectional_column_names,
-    #     save_json_filepath=intersectional_results_filepath,
-    # )
-    # # Write the LaTeX code to a .tex file
-    # save_df_to_latex(
-    #     df=intersectional_results_df,
-    #     path=intersectional_results_latex_filepath,
-    #     index=False,
-    # )
-    # print(f"Intersectional columns: {intersectional_column_names}")
-    # print(f"Saved intersectional results to: {intersectional_results_filepath}")
-    # print(f"Saved latex code to: {intersectional_results_latex_filepath}")
-
 
 def face_detection_true_matches(
     filepaths: list[str],
