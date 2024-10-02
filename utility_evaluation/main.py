@@ -13,9 +13,6 @@ import logging
 from utility_evaluation.datasets.fhibe import FHIBEEval
 from utility_evaluation.datasets.fhibe_face import FHIBEFaceEval
 
-
-from utility_evaluation.common.utils import get_project_root
-
 from utility_evaluation.tasks.eval_tasks import EVAL_TASKS
 from utility_evaluation.common.constants import (
     MINI_DATASET_SIZE,
@@ -140,12 +137,10 @@ def main(
         f"Run utility tasks: {tasks}. ({reuse_results = }, {reuse_detections = })"
     )
 
-    project_root = get_project_root()
-
     data_dir = os.path.join("data", "raw")
     processed_data_dir = os.path.join("data", "processed")
 
-    results_dir = os.path.join(project_root, "results")
+    results_dir = "results"
     if mini:
         results_dir = os.path.join(results_dir, "mini")
 
