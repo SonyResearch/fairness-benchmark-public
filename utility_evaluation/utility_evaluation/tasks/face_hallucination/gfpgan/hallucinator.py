@@ -78,6 +78,7 @@ def gfpgan_model(cuda: bool = True) -> nn.Module:
 def run_gfpgan_model(
     save_json_filepath: str,
     img_filepaths: list[str],
+    super_resolution_filepaths,
     batch_size: int = 8,
     num_workers: int = 8,
     cuda: bool = True,
@@ -88,16 +89,17 @@ def run_gfpgan_model(
     Args:
         save_json_filepath (str): Save path for storing the results.
         img_filepaths (List[str]): List of image filepaths.
+        super_resolution_filepaths: List of paths for saving super resolution images
         cuda (bool): If True, model is moved to cuda device.
 
     Returns:
         dict[str, Any]: Returns a dictionary of model output image.
     """
 
-    save_path, json_basename = os.path.split(save_json_filepath)
-    if not json_basename.endswith(".json"):
-        raise ValueError("save_json_filepath must have a .json extension.")
-    os.makedirs(save_path, exist_ok=True)
+    # save_path, json_basename = os.path.split(save_json_filepath)
+    # if not json_basename.endswith(".json"):
+    #     raise ValueError("save_json_filepath must have a .json extension.")
+    # os.makedirs(save_path, exist_ok=True)
 
     model = gfpgan_model(cuda=cuda)
     results: dict[str, any] = {}
@@ -113,6 +115,7 @@ def run_gfpgan_model(
         num_workers=num_workers,
     )
 
+    img_idx = 0
     with tqdm(
         total=len(img_filepaths), desc="Face Hallucination - Run GFP-GAN on images"
     ) as pbar:
@@ -130,8 +133,13 @@ def run_gfpgan_model(
                     )
                     numpy_image = cv2.cvtColor(numpy_image, cv2.COLOR_RGB2BGR)
 
-                    cv2.imwrite(f"{save_path}/super_{file_basename}", numpy_image)
-                    results[img_filepath] = f"{save_path}/super_{file_basename}"
+                    dir_to_make = os.path.dirname(super_resolution_filepaths[img_idx])
+                    os.makedirs(dir_to_make, exist_ok=True)
+                    cv2.imwrite(super_resolution_filepaths[img_idx], numpy_image)
+                    
+                    results[img_filepath] = super_resolution_filepaths[img_idx]
+
+                    img_idx += 1
 
     save_json_file(filepath=save_json_filepath, data=results)
     return results

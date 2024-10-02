@@ -13,9 +13,6 @@ import logging
 from utility_evaluation.datasets.fhibe import FHIBEEval
 from utility_evaluation.datasets.fhibe_face import FHIBEFaceEval
 
-
-from utility_evaluation.common.utils import get_project_root
-
 from utility_evaluation.tasks.eval_tasks import EVAL_TASKS
 from utility_evaluation.common.constants import (
     MINI_DATASET_SIZE,
@@ -54,9 +51,36 @@ def get_evaluation_API(
             dataset_base = "fhibe_face"
         else:
             dataset_base = "fhibe"
-
     else:
         raise NotImplementedError(f"{dataset_name} is not supported.")
+
+    dataframe = pd.read_csv(
+        os.path.join(processed_data_dir, dataset_name, f"{dataset_name}.csv")
+    )
+
+    if use_mini_dataset:
+        dataframe = dataframe.sample(
+            n=MINI_DATASET_SIZE,
+            random_state=DEFAULT_RANDOM_STATE,
+        ).reset_index()
+    
+    if dataset_base == "fhibe":
+        evalAPI = FHIBEEval(
+            dataframe=dataframe,
+            age_buckets=age_buckets,
+            intersectional_column_names=intersectional_column_names,
+        )
+    
+    elif dataset_base == "fhibe_face":
+        evalAPI = FHIBEFaceEval(
+            dataframe=dataframe,
+            dataset_name=dataset_name,
+            aligned="align" in dataset_name,
+            data_dir=data_dir,
+            processed_data_dir=processed_data_dir,
+            age_buckets=age_buckets,
+            intersectional_column_names=intersectional_column_names,
+        )
 
     return evalAPI
 
@@ -113,12 +137,10 @@ def main(
         f"Run utility tasks: {tasks}. ({reuse_results = }, {reuse_detections = })"
     )
 
-    project_root = get_project_root()
-
     data_dir = os.path.join("data", "raw")
     processed_data_dir = os.path.join("data", "processed")
 
-    results_dir = os.path.join(project_root, "results")
+    results_dir = "results"
     if mini:
         results_dir = os.path.join(results_dir, "mini")
 
@@ -191,24 +213,17 @@ def main(
                     "prediction_change_map": prediction_change_map,
                 }
             elif task_name == "face_encoding":
-                annotations_dataframe, img_filepaths = evalAPI.prepare_face_encoding()
-                other_args = {
-                    "aligned": evalAPI.is_aligned,
-                }
-            elif task_name == "face_verification":
-                # Hardcode to _aligned=False
-                _aligned = evalAPI._aligned
-                evalAPI._aligned = False
-
                 annotations_dataframe, img_filepaths = (
-                    evalAPI.prepare_face_verification()
+                    evalAPI.prepare_face_encoding()
                 )
                 other_args = {
                     "aligned": evalAPI.is_aligned,
                 }
-
-                # Revert hardcoding
-                evalAPI._aligned = _aligned
+            elif task_name == "face_verification":
+                annotations_dataframe, img_filepaths = (
+                    evalAPI.prepare_face_verification()
+                )
+                other_args = {}
 
             elif task_name == "face_hallucination":
                 annotations_dataframe, img_filepaths = (
@@ -229,9 +244,6 @@ def main(
                 if "fhibe" in dataset_name:
                     dataset_dir = os.path.join(results_dir, task_name, dataset_name)
                     os.makedirs(dataset_dir, exist_ok=True)
-
-                    with open(os.path.join(dataset_dir, "fhibe_version.txt"), "w") as f:
-                        f.write(f"FHIBE Version: {evalAPI.image_filelist}")
 
                 EVAL_TASKS[task_name]["eval_func"](
                     annotations_dataframe=annotations_dataframe.copy(deep=True),

@@ -91,7 +91,7 @@ def face_hallucination_evaluation(
         aligned_filepaths = [
             aligned_filepath.replace(
                 f"/{dataset_name}/",
-                f"/{dataset_name}/{model_name}_aligned/",
+                f"/{dataset_name}/aligned_{task_name}_{model_name}/",
             )
             for aligned_filepath in annotations_dataframe["aligned_filepath"]
         ]
@@ -99,7 +99,17 @@ def face_hallucination_evaluation(
             f"Dataset={dataset_name} is not aligned. "
             + f"aligned_filepaths are converted from {dataset_name}/ to {dataset_name}/{model_name}_aligned/"
         )
+        raise NotImplementedError("Input face images must be aligned. The task does not have a face-alignment implementation yet.")
 
+    # prepare super-resolution filepaths
+    super_resolution_filepaths = [
+        encoded_filepath.replace(
+            f"/{dataset_name}/",
+            f"/{dataset_name}/super_resolution_{task_name}_{model_name}/",
+        )
+        for encoded_filepath in annotations_dataframe["super_resolution_filepath"]
+    ]
+    
     # if the file does not exist, flip the flag
     previous_value = load_model_outputs_from_file
     load_model_outputs_from_file &= os.path.isfile(model_outputs_filepath)
@@ -120,6 +130,7 @@ def face_hallucination_evaluation(
         model_outputs = RUN_MODEL_FUNCTIONS[model_name](
             save_json_filepath=model_outputs_filepath,
             img_filepaths=aligned_filepaths,
+            super_resolution_filepaths=super_resolution_filepaths
         )
         print(f"Saved model outputs to: {model_outputs_filepath}")
 
@@ -135,22 +146,6 @@ def face_hallucination_evaluation(
     else:
         scores = read_json_file(scores_results_filepath)
         print(f"Loaded scores dict (LPIPS) from: {scores_results_filepath}")
-
-    intersectional_results_df = create_intersectional_results_table(
-        all_evaluation_results=scores,
-        annotation_dataframe=annotations_dataframe,
-        column_names=intersectional_column_names,
-        save_json_filepath=intersectional_results_filepath,
-    )
-    # Write the LaTeX code to a .tex file
-    save_df_to_latex(
-        df=intersectional_results_df,
-        path=intersectional_results_latex_filepath,
-        index=False,
-    )
-    print(f"Intersectional columns: {intersectional_column_names}")
-    print(f"Saved intersectional results to: {intersectional_results_filepath}")
-    print(f"Saved latex code to: {intersectional_results_latex_filepath}")
 
 
 def calculate_face_hallucination_scores(

@@ -25,3 +25,7 @@ wheels/
 *.npy
 *.npz
 *.onnx
+
+# ignore data and results folders
+results/
+data/

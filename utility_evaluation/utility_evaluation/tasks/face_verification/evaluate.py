@@ -46,7 +46,6 @@ def face_verification_evaluation(
     dataset_name: str,
     img_filepaths: list,
     intersectional_column_names: list,
-    aligned: bool,
     results_dir: str,
     load_model_outputs_from_file: bool = False,
     load_iou_threshold_results_from_file: bool = False,
@@ -58,7 +57,6 @@ def face_verification_evaluation(
     :param dataset_name: The dataset under evaluation
     :param img_filepaths: List with the imagefilapths to evaluate
     :param intersectional_column_names: Column names combinations in the dataframe for which to compute the evaluation scores
-    :param aligned: Indicates whether the faces are already aligned or not
     :param results_dir: Directory for storing the generated results, defaults to "results"
     :param from_file_results: Whether to load already computed results from file, defaults to False
     :raises NotImplementedError: Raised if a model_name is not supported
@@ -81,16 +79,13 @@ def face_verification_evaluation(
         current_results_dir, INTERSECTIONAL_RESULTS_LATEX_FILENAME
     )
 
-    if aligned:
-        aligned_filepaths = img_filepaths
-    else:
-        aligned_filepaths = [
-            aligned_filepath.replace(
-                f"/{dataset_name}/",
-                f"/{dataset_name}/{model_name}_aligned/",
-            )
-            for aligned_filepath in annotations_dataframe["aligned_filepath"]
-        ]
+    aligned_filepaths = [
+        aligned_filepath.replace(
+            f"/{dataset_name}/",
+            f"/{dataset_name}/aligned_{task_name}_{model_name}/",
+        )
+        for aligned_filepath in annotations_dataframe["aligned_filepath"]
+    ]
 
     model_outputs = None
 
@@ -106,7 +101,6 @@ def face_verification_evaluation(
             save_json_filepath=model_outputs_filepath,
             img_filepaths=img_filepaths,
             aligned_img_filepaths=aligned_filepaths,
-            aligned=aligned,
             batch_size=128,
             num_workers=8,
             cuda=True,
@@ -119,23 +113,6 @@ def face_verification_evaluation(
     if model_outputs is None:
         raise ValueError("model_outputs is None")
 
-    # Keep commented until we fix the pairs.
-    intersectional_results_df = create_intersectional_results_table(
-        model_outputs=model_outputs,
-        aligned_filepaths=aligned_filepaths,
-        annotations_dataframe=annotations_dataframe,
-        column_names=intersectional_column_names,
-        save_json_filepath=intersectional_results_filepath,
-    )
-    # Write the LaTeX code to a .tex file
-    save_df_to_latex(
-        df=intersectional_results_df,
-        path=intersectional_results_latex_filepath,
-        index=False,
-    )
-    print(f"Intersectional columns: {intersectional_column_names}")
-    print(f"Saved intersectional results to: {intersectional_results_filepath}")
-    print(f"Saved latex code to: {intersectional_results_latex_filepath}")
 
 
 def calculate_roc(
