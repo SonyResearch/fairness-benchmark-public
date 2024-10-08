@@ -635,7 +635,7 @@ def main(
         if model not in data['face_verification']:
             data['face_verification'][MODELS_CLEAN[model]] = {}
                 
-        outputs_fp = os.path.join(root, f"aggregated_results/predictions/face_verification/fhibe_face_crop_align/{model}/model_outputs.json")
+        outputs_fp = os.path.join(root, f"data/aggregated_results/predictions/face_verification/fhibe_face_crop_align/{model}/model_outputs.json")
         with open(outputs_fp, "r") as f:
             model_outputs = json.load(f)
         
