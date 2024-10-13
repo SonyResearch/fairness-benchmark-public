@@ -6,7 +6,7 @@ Add the following files:
 - For face parsing, add model predictions (/results/face_parsing/fhibe_face_crop_align/dml_csr/results_f1.json) as computed using the Utility code for face parsing at data/raw/fp/results_f1.json (format of file: it is a dictionary containing F-1 values, where KEY = (complete path); VALUE = dictionary of class wise F-1 scores) OR update the path in /config/config_fp.yaml for "json_file_path"
 
 - For face verification,
-	1. Add the protocol file available along with the metadata shared using Gdrive (allfhibe_allgenimposter.txt) at "data/protocol/allfhibe_allgenimposter.txt" 
+	1. Add the protocol file available along with the metadata shared using Gdrive (fhibe-nature-data-sharing-1/data/protocol/allfhibe_allgenimposter.txt) at "data/protocol/allfhibe_allgenimposter.txt" 
 
 		Format of file: Image_name_1 Image_name_2 isSameFlag (1: genuine pair, 0: impostor pair) Image_name_1 Image_name_2 isSameFlag (1: genuine pair, 0: impostor pair) ... Image_name_1 Image_name_2 isSameFlag (1: genuine pair, 0: impostor pair
         
