@@ -1,0 +1,9 @@
+utility: 
+    utility_dir: '../../data/aggregated_results/aggregated_scores'
+dataset:
+    fhibe:
+        dataloader_class: "FHIBEDataset"
+        dataloader_args:
+            dataset_csv: "../../data/processed/fhibe_downsampled/fhibe_downsampled_extended_narrow.csv"
+            crop_mode: "null" # null or 'person' or 'face'
+            mask_mode: "original"
