@@ -1,3 +1,6 @@
+# ©2024 Sony AI America, Inc.
+# All rights reserved.
+
 import os
 import re
 import json
@@ -6,39 +9,39 @@ import itertools
 import numpy as np
 import pandas as pd
 from scipy import interpolate
-from typing import List, Tuple
+
 from sklearn.model_selection import KFold
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 ANCESTRY_SUBREGION_TO_REGION = {
-    'Northern Africa': 'Africa',
-    'Eastern Africa': 'Africa',
-    'Middle Africa': 'Africa',
-    'Southern Africa': 'Africa',
-    'Western Africa': 'Africa',
-    'Caribbean': 'Americas',
-    'Central America': 'Americas',
-    'South America': 'Americas',
-    'Northern America': 'Americas',
-    'Central Asia': 'Asia',
-    'Eastern Asia': 'Asia',
-    'South-eastern Asia': 'Asia',
-    'Southern Asia': 'Asia',
-    'Western Asia': 'Asia',
-    'Eastern Europe': 'Europe',
-    'Northern Europe': 'Europe',
-    'Southern Europe': 'Europe',
-    'Western Europe': 'Europe',
-    'Australia and New Zealand': 'Oceania',
-    'Melanesia': 'Oceania',
-    'Micronesia': 'Oceania',
-    'Polynesia': 'Oceania',
+    "Northern Africa": "Africa",
+    "Eastern Africa": "Africa",
+    "Middle Africa": "Africa",
+    "Southern Africa": "Africa",
+    "Western Africa": "Africa",
+    "Caribbean": "Americas",
+    "Central America": "Americas",
+    "South America": "Americas",
+    "Northern America": "Americas",
+    "Central Asia": "Asia",
+    "Eastern Asia": "Asia",
+    "South-eastern Asia": "Asia",
+    "Southern Asia": "Asia",
+    "Western Asia": "Asia",
+    "Eastern Europe": "Europe",
+    "Northern Europe": "Europe",
+    "Southern Europe": "Europe",
+    "Western Europe": "Europe",
+    "Australia and New Zealand": "Oceania",
+    "Melanesia": "Oceania",
+    "Micronesia": "Oceania",
+    "Polynesia": "Oceania",
 }
 
 
 MODELS_CLEAN = {
     "simple_baseline": "PoseResNet",
-    'hrnet': "HRNet",
+    "hrnet": "HRNet",
     "vit_pose": "ViTPose",
     "detr": "DETR",
     "faster_rcnn": "Faster R-CNN",
@@ -56,44 +59,26 @@ MODELS_CLEAN = {
     "restyle_e4e": "ReStyle (e4e)",
     "restyle_psp": "ReStyle (pSp)",
     "gfpgan": "GFPGAN",
-    "gpen": "GPEN"
+    "gpen": "GPEN",
 }
 
 
 fhibe_tasks = {
-    "keypoint_estimation":{
-        "models": ["simple_baseline", "hrnet", "vit_pose"]
-    },
-    "person_detection":{
-        "models": ["detr", "faster_rcnn", "deformable_detr", "ddod"]
-    },
-    "person_parsing": {
-        "models": ["mask2former", "cascade_mask_rcnn", "mask_rcnn"]
-    },
-    "face_detection": {
-        "models": ["mtcnn", "retina_face"]
-    }
+    "keypoint_estimation": {"models": ["simple_baseline", "hrnet", "vit_pose"]},
+    "person_detection": {"models": ["detr", "faster_rcnn", "deformable_detr", "ddod"]},
+    "person_parsing": {"models": ["mask2former", "cascade_mask_rcnn", "mask_rcnn"]},
+    "face_detection": {"models": ["mtcnn", "retina_face"]},
 }
 
 
 fhibe_face_tasks = {
-    "face_parsing": {
-        "models": ["dml_csr"]
-    },
-    "face_encoding": {
-        "models": ["restyle_e4e", "restyle_psp"]
-    },
-    "face_hallucination": {
-        "models": ["gfpgan", "gpen"]
-    }
+    "face_parsing": {"models": ["dml_csr"]},
+    "face_encoding": {"models": ["restyle_e4e", "restyle_psp"]},
+    "face_hallucination": {"models": ["gfpgan", "gpen"]},
 }
 
 
-face_verification_models = [
-    "facenet", 
-    "arcface", 
-    "curricular_face"
-]
+face_verification_models = ["facenet", "arcface", "curricular_face"]
 
 
 def calculate_accuracy(threshold, dist, actual_issame):
@@ -168,6 +153,7 @@ def calculate_val(
     far_mean = np.nanmean(far)
     val_std = np.nanstd(val)
     return val_mean, val_std, far_mean
+
 
 def calculate_roc(
     thresholds, embeddings1, embeddings2, dist, actual_issame, nrof_folds=10
@@ -264,7 +250,7 @@ def get_positive_pairs(subset_df, filepath_col, person_col, n_pairs):
 
     if n_pairs is not None:
         same_pairs = random.sample(same_pairs, min(n_pairs, len(same_pairs)))
-        
+
     return same_pairs
 
 
@@ -302,8 +288,8 @@ def get_negative_pairs(subset_df, filepath_col, person_col, n_pairs):
 
     diff_pairs = list(unique_pairs)
     diff_pairs = sorted(diff_pairs)
-    
-    diff_pairs = random.sample(diff_pairs, min(n_pairs, len(diff_pairs)))    
+
+    diff_pairs = random.sample(diff_pairs, min(n_pairs, len(diff_pairs)))
     return diff_pairs
 
 
@@ -313,12 +299,12 @@ def face_verification_results(
     annotations_dataframe,
     combinations=None,
     person_col: str = "subject_id",
-    save_json_filepath = None,
+    save_json_filepath=None,
     n_pairs: int = None,
     multiplicity: int = 2,
     seed: int = 7789,
 ) -> pd.DataFrame:
-    
+
     annotations_dataframe["aligned_filepath"] = aligned_filepaths
 
     df_columns = []
@@ -344,9 +330,11 @@ def face_verification_results(
             ].copy(deep=True)
 
             # Make sure that we keep only etries for which we have model predictions
-            subset_df = subset_df[subset_df['aligned_filepath'].isin(list(model_outputs.keys()))]
+            subset_df = subset_df[
+                subset_df["aligned_filepath"].isin(list(model_outputs.keys()))
+            ]
             subset_df.reset_index(inplace=True, drop=True)
-            
+
             # Ensure data have at least 2 images per subject
             subset_df = subset_df.groupby(person_col).filter(lambda x: len(x) >= 2)
 
@@ -355,7 +343,7 @@ def face_verification_results(
                 not len(people) >= 2
             ):  # Ensure that data have at least 2 different subjects
                 continue
-            
+
             people_im_count = {x: 0 for x in people}
             people_im_id = {x: [] for x in people}  # type: ignore
 
@@ -388,7 +376,7 @@ def face_verification_results(
 
             same_pairs = [list(x) for x in same_pairs]  # type: ignore
             diff_pairs = [list(x) for x in diff_pairs]  # type: ignore
-            
+
             # if len(same_pairs) < 3000 or len(diff_pairs) < 3000:
             #     continue
             # NOTE: in case we cannot find same/diff pairs for the particular intersectional combination, skip
@@ -438,32 +426,31 @@ def face_verification_results(
             )
 
             val_mean_std = [
-                "{:.2f}".format(np.around(val, 2)) + " $\pm$ " + 
-                "{:.2f}".format(np.around(val_std, 2))
+                "{:.2f}".format(np.around(val, 2))
+                + " $\pm$ "
+                + "{:.2f}".format(np.around(val_std, 2))
             ]
             df_columns.append(class_name)
             df_class_sizes.append(len(subset_df))
             df_people.append(len(people))
             df_results.extend(val_mean_std)
-            df_issame_pairs.append(
-                str(len(same_pairs)) + "/" + str(len(diff_pairs))
-            )
+            df_issame_pairs.append(str(len(same_pairs)) + "/" + str(len(diff_pairs)))
 
     all_results_df = pd.DataFrame(
         data=[df_results, df_class_sizes, df_people, df_issame_pairs],
         columns=df_columns,
         index=df_indices,
     )
-    
+
     if save_json_filepath:
         all_results_df.to_json(save_json_filepath)
-    
+
     return all_results_df
 
 
 def compute_age_buckets(x):
-    
-    if x >= 18 and x <=29:
+
+    if x >= 18 and x <= 29:
         return "[18, 29]"
     elif x >= 30 and x <= 39:
         return "[30, 39]"
@@ -478,7 +465,7 @@ def compute_age_buckets(x):
 
 
 def convert_Fitzpatrick_tone(x):
-    
+
     tone_map = {
         0: "Type VI",
         1: "Type V",
@@ -487,76 +474,80 @@ def convert_Fitzpatrick_tone(x):
         4: "Type II",
         5: "Type I",
     }
-    
+
     scale = int(x.split(". ")[0])
     return tone_map[scale]
 
 
 def extend_ancestry(df_ori):
-    
+
     df = df_ori.copy(deep=True)
     df["ancestry"] = df["ancestry"].apply(eval)
-    
+
     df_extended = []
     for _, row in df.iterrows():
-        for ancestry in row['ancestry']:
+        for ancestry in row["ancestry"]:
             df_extended.append(row.copy(deep=True))
             anc = ancestry.split(". ")[-1]
             if anc in ANCESTRY_SUBREGION_TO_REGION:
-                df_extended[-1]['ancestry_region'] = ANCESTRY_SUBREGION_TO_REGION[anc]
+                df_extended[-1]["ancestry_region"] = ANCESTRY_SUBREGION_TO_REGION[anc]
             else:
-                df_extended[-1]['ancestry_region'] = anc
+                df_extended[-1]["ancestry_region"] = anc
     return pd.DataFrame(df_extended)
-    
+
 
 def extend_pronoun(df_ori):
-    
+
     df = df_ori.copy(deep=True)
     df["pronoun"] = df["pronoun"].apply(eval)
-    
+
     df_extended = []
     for _, row in df.iterrows():
-        for pronoun in row['pronoun']:
+        for pronoun in row["pronoun"]:
             df_extended.append(row.copy(deep=True))
             pron = pronoun.split(". ")[-1]
-            df_extended[-1]['pronoun'] = pron
+            df_extended[-1]["pronoun"] = pron
     return pd.DataFrame(df_extended)
 
 
-def main(
-    root,
-    fhibe,
-    fhibe_face):
-    
+def main(root, fhibe, fhibe_face):
+
     # Create age buckets
-    fhibe['age_buckets'] = fhibe['age'].apply(compute_age_buckets)
-    fhibe_face['age_buckets'] = fhibe_face['age'].apply(compute_age_buckets)
+    fhibe["age_buckets"] = fhibe["age"].apply(compute_age_buckets)
+    fhibe_face["age_buckets"] = fhibe_face["age"].apply(compute_age_buckets)
 
     # Convert Fitzpatrick skin tone
-    fhibe['skin_tone_Fitz'] = fhibe['apparent_skin_color'].apply(convert_Fitzpatrick_tone)
-    fhibe_face['skin_tone_Fitz'] = fhibe_face['apparent_skin_color'].apply(convert_Fitzpatrick_tone)
-    
+    fhibe["skin_tone_Fitz"] = fhibe["apparent_skin_color"].apply(
+        convert_Fitzpatrick_tone
+    )
+    fhibe_face["skin_tone_Fitz"] = fhibe_face["apparent_skin_color"].apply(
+        convert_Fitzpatrick_tone
+    )
+
     # Extend multiple ancestry regions
     fhibe_ext_ancestry = extend_ancestry(fhibe)
     fhibe_face_ext_ancestry = extend_ancestry(fhibe_face)
-    
+
     # Extend multiple pronouns
     fhibe_ext_pronoun = extend_pronoun(fhibe)
     fhibe_face_ext_pronoun = extend_pronoun(fhibe_face)
-    
+
     # Keep only particular pronouns for evaluation
-    fhibe_ext_pronoun = fhibe_ext_pronoun[fhibe_ext_pronoun['pronoun'].isin(["He/him/his", "She/her/hers"])]
+    fhibe_ext_pronoun = fhibe_ext_pronoun[
+        fhibe_ext_pronoun["pronoun"].isin(["He/him/his", "She/her/hers"])
+    ]
     fhibe_ext_pronoun.reset_index(inplace=True, drop=True)
-    
-    fhibe_face_ext_pronoun = fhibe_face_ext_pronoun[fhibe_face_ext_pronoun['pronoun'].isin(["He/him/his", "She/her/hers"])]
+
+    fhibe_face_ext_pronoun = fhibe_face_ext_pronoun[
+        fhibe_face_ext_pronoun["pronoun"].isin(["He/him/his", "She/her/hers"])
+    ]
     fhibe_face_ext_pronoun.reset_index(inplace=True, drop=True)
-    
-    
+
     #############################
     # Compute results for FHIBE #
     #############################
-    
-    columns = ['pronoun', 'skin_tone_Fitz', 'age_buckets', 'ancestry_region']
+
+    columns = ["pronoun", "skin_tone_Fitz", "age_buckets", "ancestry_region"]
     dataframes = [fhibe_ext_pronoun, fhibe, fhibe, fhibe_ext_ancestry]
     data = {}
     for task in fhibe_tasks:
@@ -565,33 +556,39 @@ def main(
                 data[task] = {}
             if model not in data[task]:
                 data[task][MODELS_CLEAN[model]] = {}
-            
+
             score_key = f"{task}^{model}"
-            
+
             for attr, df in zip(columns, dataframes):
-                for attr_val in df[attr].unique():                    
+                for attr_val in df[attr].unique():
                     subset = df[df[attr] == attr_val]
                     scores = subset[score_key].dropna()
-                    
+
                     mean_score = "{:.2f}".format(round(scores.mean(), 2))
                     num_images = len(subset)
-                    
+
                     data[task][MODELS_CLEAN[model]][f"{attr} = {attr_val}"] = {
                         "score": mean_score,
-                        "images": num_images
+                        "images": num_images,
                     }
 
     # Save results to a json file
-    with open(os.path.join(root, "data/aggregated_results/fhibe_results.json"), "w") as f:
+    with open(
+        os.path.join(root, "data/aggregated_results/fhibe_results.json"), "w"
+    ) as f:
         json.dump(data, f, indent=4)
-        
-    
+
     ##################################
     # Compute results for FHIBE Face #
     ##################################
-    
-    columns = ['pronoun', 'skin_tone_Fitz', 'age_buckets', 'ancestry_region']
-    dataframes = [fhibe_face_ext_pronoun, fhibe_face, fhibe_face, fhibe_face_ext_ancestry]
+
+    columns = ["pronoun", "skin_tone_Fitz", "age_buckets", "ancestry_region"]
+    dataframes = [
+        fhibe_face_ext_pronoun,
+        fhibe_face,
+        fhibe_face,
+        fhibe_face_ext_ancestry,
+    ]
     data = {}
     for task in fhibe_face_tasks:
         for model in fhibe_face_tasks[task]["models"]:
@@ -599,87 +596,111 @@ def main(
                 data[task] = {}
             if model not in data[task]:
                 data[task][MODELS_CLEAN[model]] = {}
-            
+
             score_key = f"{task}^{model}"
 
             for attr, df in zip(columns, dataframes):
                 for attr_val in df[attr].unique():
                     subset = df[df[attr] == attr_val]
-                    
+
                     if "encoding" in score_key:
                         scores = subset[score_key].dropna()
                         scores = scores.apply(lambda x: eval(x))
                         scores_mean = pd.DataFrame.from_dict(list(scores)).mean()
-                        
+
                         data[task][MODELS_CLEAN[model]][f"{attr} = {attr_val}"] = {}
                         for metric in scores_mean.index:
                             mean_score = "{:.2f}".format(round(scores_mean[metric], 2))
-                            data[task][MODELS_CLEAN[model]][f"{attr} = {attr_val}"][f"score_{metric}"] = mean_score
+                            data[task][MODELS_CLEAN[model]][f"{attr} = {attr_val}"][
+                                f"score_{metric}"
+                            ] = mean_score
                     else:
                         scores = subset[score_key].dropna()
-                        
+
                         mean_score = "{:.2f}".format(round(scores.mean(), 2))
                         num_images = len(subset)
                         data[task][MODELS_CLEAN[model]][f"{attr} = {attr_val}"] = {
                             "score": mean_score
                         }
-                    
-                    data[task][MODELS_CLEAN[model]][f"{attr} = {attr_val}"]["images"] = len(subset)
-    
+
+                    data[task][MODELS_CLEAN[model]][f"{attr} = {attr_val}"][
+                        "images"
+                    ] = len(subset)
+
     # Compute results for face verification
     # This might take a while...
-    
-    data['face_verification'] = {}
+
+    data["face_verification"] = {}
     for model in face_verification_models:
-        
-        if model not in data['face_verification']:
-            data['face_verification'][MODELS_CLEAN[model]] = {}
-                
-        outputs_fp = os.path.join(root, f"data/aggregated_results/predictions/face_verification/fhibe_face_crop_align/{model}/model_outputs.json")
+
+        if model not in data["face_verification"]:
+            data["face_verification"][MODELS_CLEAN[model]] = {}
+
+        outputs_fp = os.path.join(
+            root,
+            f"data/aggregated_results/predictions/face_verification/fhibe_face_crop_align/{model}/model_outputs.json",
+        )
         with open(outputs_fp, "r") as f:
             model_outputs = json.load(f)
-        
+
         for attr, df in zip(columns, dataframes):
-            
+
             pattern = r"data/raw/fhibe[^/]*/"
             replacement = f"data/processed/fhibe_face_crop_align/aligned_face_verification_{model}/"
-            
+
             aligned_filepaths = [
                 re.sub(pattern, replacement, original_path)
                 for original_path in df["filepath"]
             ]
-            
-            combinations = [tuple([attr, ])]
+
+            combinations = [
+                tuple(
+                    [
+                        attr,
+                    ]
+                )
+            ]
             results_df = face_verification_results(
                 model_outputs=model_outputs,
                 aligned_filepaths=aligned_filepaths,
                 annotations_dataframe=df,
                 combinations=combinations,
-                n_pairs=3000
+                n_pairs=3000,
             )
-            
+
             for attr_val in results_df.columns:
-                data['face_verification'][MODELS_CLEAN[model]][f"{attr} = {attr_val}"] = {
+                data["face_verification"][MODELS_CLEAN[model]][
+                    f"{attr} = {attr_val}"
+                ] = {
                     "score": results_df[results_df.index == "Result"][attr_val].item(),
-                    "images": results_df[results_df.index == "Class_Size"][attr_val].item(),
-                    "identities": results_df[results_df.index == "Identities"][attr_val].item(),
-                    "same_different_pairs": results_df[results_df.index == "Same / Different Pairs"][attr_val].item(),
+                    "images": results_df[results_df.index == "Class_Size"][
+                        attr_val
+                    ].item(),
+                    "identities": results_df[results_df.index == "Identities"][
+                        attr_val
+                    ].item(),
+                    "same_different_pairs": results_df[
+                        results_df.index == "Same / Different Pairs"
+                    ][attr_val].item(),
                 }
 
     # Save results to a json file
-    with open(os.path.join(root, "data/aggregated_results/fhibe_face_results.json"), "w") as f:
+    with open(
+        os.path.join(root, "data/aggregated_results/fhibe_face_results.json"), "w"
+    ) as f:
         json.dump(data, f, indent=4)
-                
+
 
 if __name__ == "__main__":
-    
+
     root = os.path.dirname(__file__)
-    fhibe = pd.read_csv(os.path.join(root, "data/aggregated_results/aggregated_scores/fhibe_scores.csv"))
-    fhibe_face = pd.read_csv(os.path.join(root, "data/aggregated_results/aggregated_scores/fhibe_face_scores.csv"))
-    
-    main(
-        root,
-        fhibe,
-        fhibe_face
+    fhibe = pd.read_csv(
+        os.path.join(root, "data/aggregated_results/aggregated_scores/fhibe_scores.csv")
+    )
+    fhibe_face = pd.read_csv(
+        os.path.join(
+            root, "data/aggregated_results/aggregated_scores/fhibe_face_scores.csv"
+        )
     )
 
+    main(root, fhibe, fhibe_face)
