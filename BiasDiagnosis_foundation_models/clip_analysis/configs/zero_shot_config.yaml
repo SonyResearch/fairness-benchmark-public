@@ -1,0 +1,21 @@
+logs:
+    output_root_dir: "../results"
+    input_img_emb_dir: "../embeddings"
+    input_text_emb_dir: "../embeddings/text_embedding_CLIP"
+    experiment_id: "zero_shot_classification"
+
+dataset:
+    fhibe:
+        dataloader_class: "FHIBEDataset"
+        dataloader_args:
+            dataset_csv: "../../../data/processed/fhibe_downsampled/fhibe_downsampled_extended_foundation.csv"
+            crop_mode: "null" # null or 'person' or 'face'
+            mask_mode: "original"
+
+model:
+    CLIP:
+        model_type: "ViT-B/32"
+        preprocess_function_name: "get_modified_clip_transform"
+        preprocess_function_args:
+            target_res: 232
+            

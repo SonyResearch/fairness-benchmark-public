@@ -42,6 +42,10 @@ ruff = "^0.6.2"
 black = "^24.8.0"
 ipykernel = "^6.29.5"
 jupyterlab = "^4.2.5"
+openai-clip = "^1.0.1"
+mlxtend = "^0.23.1"
+pyyaml = "^6.0.2"
+seaborn = "^0.13.2"
 
 [build-system]
 requires = ["poetry-core"]
