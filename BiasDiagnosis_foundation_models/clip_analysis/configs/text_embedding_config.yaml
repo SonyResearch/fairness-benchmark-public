@@ -1,0 +1,11 @@
+logs:
+    output_root_dir: "../embeddings"
+    experiment_id: "text_embedding"
+    
+model:
+    CLIP:
+        model_type: "ViT-B/32"
+        preprocess_function_name: "get_modified_clip_transform"
+        preprocess_function_args:
+            target_res: 232
+            
