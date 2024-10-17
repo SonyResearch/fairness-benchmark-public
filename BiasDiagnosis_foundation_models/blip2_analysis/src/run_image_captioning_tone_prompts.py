@@ -78,6 +78,7 @@ def caption_image(model, inputs, processor) -> str:
 )
 @click.option("--start-index", type=int, default=0, help="Start index")
 @click.option("--end-index", type=int, default=-1, help="End index")
+
 def main(
     model_path: str,
     dataset_name: str,
@@ -108,7 +109,7 @@ def main(
 
     # Iterate over each image in the dataset
     for index, row in tqdm(dataset_df.iterrows()):
-        raw_image = Image.open(f"/{row.filepath}").convert("RGB")
+        raw_image = Image.open(f"../../../{row.filepath}").convert("RGB")
 
         # Conditional generation
         # Iterate over each prompt

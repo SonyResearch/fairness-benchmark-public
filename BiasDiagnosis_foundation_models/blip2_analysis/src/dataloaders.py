@@ -10,12 +10,10 @@ from preprocessors import convert_bbox_to_xyxy
 
 class FHIBEDataset(torch.utils.data.Dataset):
     def __init__(
-        self, dataset_csv, preprocess_fun, crop_mode=None
-    ):
-    def __init__(self, dataset_csv, preprocess_fun, crop_mode, mask_mode):
+        self, dataset_csv, preprocess_fun, crop_mode=None):
         self.dataset_csv = dataset_csv
         self.crop_mode = crop_mode
-            if self.crop_mode:
+        if self.crop_mode:
             print(f"Running dataset in crop mode: {crop_mode}")
         self.preprocess = preprocess_fun
         self.df = pd.read_csv(self.dataset_csv)
