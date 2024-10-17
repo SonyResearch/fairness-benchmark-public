@@ -1,4 +1,4 @@
-# Foundation model evaluation 
+# Narrow model evaluation 
 **[Sony AI Inc.](https://ai.sony)**
 
 
