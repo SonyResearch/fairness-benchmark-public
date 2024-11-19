@@ -25,6 +25,7 @@ The same can be done for other tasks as well, by modifying the face parsing inpu
 
 
 Setup:
+
 0. (if not done already) Follow the setup instructions as in /Utility evaluation folder for setting up poetry environment
 1. Initialize poetry environment (poetry shell)
 2. To initiate jupyter notebook: poetry run jupyter notebook
