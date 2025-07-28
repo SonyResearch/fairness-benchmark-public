@@ -259,29 +259,39 @@ def evaluate(embeddings1, embeddings2, dist, actual_issame, nrof_folds=10):
     return tpr, fpr, accuracy, val, val_std, far, fp, fn
 
 
+def remove_duplicated_pairs(lst):
+    seen = set()
+    result = []
+    for inner in lst:
+        for item in inner:
+            if item not in seen:
+                seen.add(item)
+                result.append(item)
+    return result
+
+
+
 def _generate_positive_pairs(filepaths):
-    local_pairs = set()
+    local_pairs = []
     for file1, file2 in itertools.combinations(filepaths, 2):
-        local_pairs.add(tuple(sorted([file1, file2])))
+        local_pairs.append(tuple(sorted([file1, file2])))
     return local_pairs
 
 
 def get_positive_pairs(subset_df, filepath_col, person_col, n_pairs):
     df = subset_df[[filepath_col, person_col]]
 
-    same_pairs = set()
-    with ProcessPoolExecutor() as executor:
+    same_pairs = []
+    with ProcessPoolExecutor(max_workers=os.cpu_count()) as executor:
         futures = []
-        for _, group in df.groupby(person_col):
+        for _, group in df.groupby(person_col, sort=False):
             filepaths = group[filepath_col].tolist()
             futures.append(executor.submit(_generate_positive_pairs, filepaths))
 
-        for future in as_completed(futures):
-            same_pairs.update(future.result())
+        for future in futures:
+            same_pairs.append(future.result())
 
-    same_pairs = list(same_pairs)
-    same_pairs = sorted(same_pairs)
-
+    same_pairs = remove_duplicated_pairs(same_pairs)
     if n_pairs is not None:
         same_pairs = random.sample(same_pairs, min(n_pairs, len(same_pairs)))
 
@@ -289,39 +299,38 @@ def get_positive_pairs(subset_df, filepath_col, person_col, n_pairs):
 
 
 def _generate_negative_pairs(start, end, persons, filepaths):
-    local_pairs = set()
+    local_pairs = []
     for i in range(start, end):
         for j in range(i + 1, len(filepaths)):
             if persons[i] != persons[j]:
                 pair = tuple(sorted((filepaths[i], filepaths[j])))
-                local_pairs.add(pair)
+                local_pairs.append(pair)
     return local_pairs
 
 
 def get_negative_pairs(subset_df, filepath_col, person_col, n_pairs):
+
     filepaths = subset_df[filepath_col].values
     persons = subset_df[person_col].values
 
-    num_chunks = os.cpu_count()
+    num_chunks = os.cpu_count() - 2
     chunk_size = len(filepaths) // min(len(filepaths), num_chunks)
     chunks = [
         (i * chunk_size, (i + 1) * chunk_size if i < num_chunks - 1 else len(filepaths))
         for i in range(num_chunks)
     ]
 
-    unique_pairs = set()
-    with ProcessPoolExecutor() as executor:
+    unique_pairs = []
+    with ProcessPoolExecutor(max_workers=os.cpu_count()) as executor:
         futures = [
             executor.submit(_generate_negative_pairs, start, end, persons, filepaths)
             for start, end in chunks
         ]
 
-        for future in as_completed(futures):
-            unique_pairs.update(future.result())
+        for future in futures:
+            unique_pairs.append(future.result())
 
-    diff_pairs = list(unique_pairs)
-    diff_pairs = sorted(diff_pairs)
-
+    diff_pairs = remove_duplicated_pairs(unique_pairs)
     diff_pairs = random.sample(diff_pairs, min(n_pairs, len(diff_pairs)))
     return diff_pairs
 
@@ -382,7 +391,9 @@ def create_intersectional_results_table(
             subset_df.reset_index(inplace=True, drop=True)
 
             # Ensure data have at least 2 images per subject
-            subset_df = subset_df.groupby(person_col).filter(lambda x: len(x) >= 2)
+            subset_df = subset_df[
+                subset_df.groupby(person_col, sort=False)[person_col].transform('count') >= 2
+            ]
 
             people = subset_df[person_col].unique().tolist()
             if (
