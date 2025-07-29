@@ -83,10 +83,6 @@ class FHIBEFaceEval:
         dataframe["person"] = dataframe["subject_id"]
         dataframe.reset_index(inplace=True, drop=True)
 
-        # keep subjects with at least 2 appearances
-        dataframe.sort_values(by="person", inplace=True)
-        dataframe = dataframe[dataframe.groupby("person").person.transform("count") > 1]
-
         img_filepaths = dataframe["filepath"].tolist()
 
         # Create age buckets if applicable
