@@ -344,7 +344,8 @@ def face_verification_results(
 
             # Ensure data have at least 2 images per subject
             subset_df = subset_df[
-                subset_df.groupby(person_col, sort=False)[person_col].transform('count') >= 2
+                subset_df.groupby(person_col, sort=False)[person_col].transform("count")
+                >= 2
             ]
 
             people = subset_df[person_col].unique().tolist()
@@ -502,7 +503,13 @@ def extend_ancestry(df_ori):
                 df_extended[-1]["ancestry_region"] = ANCESTRY_SUBREGION_TO_REGION[anc]
             else:
                 df_extended[-1]["ancestry_region"] = anc
-    return pd.DataFrame(df_extended)
+
+    df_extended = pd.DataFrame(df_extended)
+    df_extended.drop_duplicates(
+        subset=["image_id", "subject_id", "ancestry_region"], inplace=True
+    )
+    df_extended.reset_index(drop=True, inplace=True)
+    return df_extended
 
 
 def extend_pronoun(df_ori):
@@ -640,13 +647,13 @@ def main(root, fhibe, fhibe_face):
     # This might take a while...
 
     data["face_verification"] = {}
-    
+
     # Remove entries with multiple subjects
     for idx, df in enumerate(dataframes):
         df = df.loc[df["multiple_subjects"] == 0]
         df.reset_index(inplace=True, drop=True)
         dataframes[idx] = df.copy(deep=True)
-    
+
     for model in face_verification_models:
 
         if model not in data["face_verification"]:
