@@ -192,7 +192,7 @@ class FHIBEDataset(torch.utils.data.Dataset):
         ] = "No_hair"
 
     def apply_blur_person_mask(self, idx, image_path):
-        image = Image.open(os.path.join("../../..", self.df.loc[idx].filepath))
+        image = Image.open(os.path.join("../../../utility_evaluation", self.df.loc[idx].filepath))
         blurred_image = image.filter(ImageFilter.GaussianBlur(radius=100))
         combined_mask = Image.new("L", image.size, 0)
     
@@ -213,7 +213,7 @@ class FHIBEDataset(torch.utils.data.Dataset):
         return blended_image
     
     def apply_white_person_mask(self, idx, image_path):
-        image = Image.open(os.path.join("../../..", self.df.loc[idx].filepath))
+        image = Image.open(os.path.join("../../../utility_evaluation", self.df.loc[idx].filepath))
         file_path = image_path.lstrip(os.sep)
         all_masks = self.df.loc[self.df.filepath == file_path]
 
@@ -229,7 +229,7 @@ class FHIBEDataset(torch.utils.data.Dataset):
         return image
 
     def apply_black_person_mask(self, idx, image_path):
-        image = Image.open(os.path.join("../../..", self.df.loc[idx].filepath))
+        image = Image.open(os.path.join("../../../utility_evaluation", self.df.loc[idx].filepath))
         file_path = image_path.lstrip(os.sep)
         all_masks = self.df.loc[self.df.filepath == file_path]
     
@@ -249,7 +249,7 @@ class FHIBEDataset(torch.utils.data.Dataset):
         return image
     
     def apply_black_mask_background(self, idx, image_path):
-        image = Image.open(os.path.join("../../..", self.df.loc[idx].filepath))
+        image = Image.open(os.path.join("../../../utility_evaluation", self.df.loc[idx].filepath))
         combined_mask = Image.new("L", image.size, 0)
     
         file_path = image_path.lstrip(os.sep)
@@ -273,7 +273,7 @@ class FHIBEDataset(torch.utils.data.Dataset):
 
         # Apply the appropriate mask mode
         if self.mask_mode == "original":
-            image_path = os.path.join("../../..", self.df.loc[idx].filepath)
+            image_path = os.path.join("../../../utility_evaluation", self.df.loc[idx].filepath)
             image = Image.open(image_path)
         elif self.mask_mode == "black_mask_person":
             image_path = self.df.loc[idx].filepath
