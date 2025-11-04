@@ -108,8 +108,8 @@ def main(
     print(f"Writing results to output file {output_file}")
 
     # Iterate over each image in the dataset
-    for index, row in tqdm(dataset_df.iterrows()):
-        raw_image = Image.open(f"../../../{row.filepath}").convert("RGB")
+    for index, row in tqdm(dataset_df.iterrows()):       
+        raw_image = Image.open(f"../../../utility_evaluation/{row.filepath}").convert("RGB")
 
         # Conditional generation
         # Iterate over each prompt
