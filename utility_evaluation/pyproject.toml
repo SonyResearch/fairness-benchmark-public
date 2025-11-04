@@ -34,7 +34,7 @@ mmpretrain = "1.2.0"
 mypy-boto3-s3 = "^1.34.120"
 boto3 = "^1.34.131"
 cmake = "3.28.1"
-dlib = "19.24.2"
+dlib = { git = "https://github.com/davisking/dlib.git", tag = "v19.24.2" }
 facexlib = "0.3.0"
 ninja = "1.11.1.1"
 basicsr = "1.4.2"
