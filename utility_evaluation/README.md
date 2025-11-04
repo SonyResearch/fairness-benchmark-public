@@ -59,8 +59,7 @@ sed -i "s/mmcv_maximum_version = '2.2.0'/mmcv_maximum_version = '2.3.0'/" "$(poe
 inplace_abn is not compatible with poetry, so we install it manually via pip.
 
 ```shell
-poetry shell
-pip install inplace_abn
+poetry run pip install inplace_abn
 ```
 
 Note: `poetry add inplace_abn` works after the pip install, but it would break future uses of `poetry install`.
@@ -85,17 +84,13 @@ sed -i "s/from torchvision.transforms.functional_tensor import rgb_to_grayscale/
 Entering poetry shell (equiv to `conda activate <env name>`):
 
 ```shell
+# If you have poetry version <2.0 then do:
 poetry shell
+# if you have poetry version >=2.0 then do:
+eval $(poetry env activate)
 ```
 
-To exit the shell, run:
-
-```shell
-exit
-```
-
-Once you have exited the shell, you must put `poetry run` before any commands that call Python. If you remain in the shell, you may omit the `poetry run` prefix when running commands.
-
+If you prefer, you can stay outside of the shell and put `poetry run` before any commands that call Python. If you remain in the shell, you may omit the `poetry run` prefix when running commands.
 
 
 Since only the FHIBE dataset is provided with this code relase, please restrict the run to fhibe dataset, from the poetry shell:
