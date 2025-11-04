@@ -8,7 +8,7 @@ dataset:
     fhibe:
         dataloader_class: "FHIBEDataset"
         dataloader_args:
-            dataset_csv: "../../../data/processed/fhibe_downsampled/fhibe_downsampled_extended_foundation.csv"
+            dataset_csv: "../../../utility_evaluation/data/processed/fhibe_downsampled/fhibe_downsampled_extended_foundation.csv"
             crop_mode: "null" # null or 'person' or 'face'
             mask_mode: "original"
 
