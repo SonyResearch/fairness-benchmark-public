@@ -10,6 +10,18 @@
 The code was intended to run on Ubuntu 22.04, but should run in any compatible Linux environment. The instructions are provided for Ubuntu 22.04.
 <!-- TODO: Mention if we need to  -->
 
+### Symlink the dataset
+In order for utility evaluation code to run, the code expects the data/ directory to be in the following location
+```
+fairness-benchmark/utility_evaluation/data/
+```
+
+Rather than moving the dataset to this location, you can create a symlink to the location where you downloaded the data. This will allow the code to run properly:
+```
+ln -s path/to/{fhibe_version}_downsampled_public/data path/to/fairness-benchmark/utility_evaluation/data
+```
+where `{fhibe_version}` is the version of FHIBE you are using (e.g. `fhibe.20250716.u.gT5_rFTA`).
+
 ### Poetry installation
 
 **Note**: Some users encountered errors installing the Poetry environment on Ubuntu 22.04. Specifically, the psycopg2 package failed to install due to missing system packages like gcc. To resolve this issue, run the following commands before poetry add:
