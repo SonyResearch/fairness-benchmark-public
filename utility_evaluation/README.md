@@ -10,6 +10,18 @@
 The code was intended to run on Ubuntu 22.04, but should run in any compatible Linux environment. The instructions are provided for Ubuntu 22.04.
 <!-- TODO: Mention if we need to  -->
 
+### Symlink the dataset
+In order for utility evaluation code to run, the code expects the data/ directory to be in the following location
+```
+fairness-benchmark/utility_evaluation/data/
+```
+
+Rather than moving the dataset to this location, you can create a symlink to the location where you downloaded the data. This will allow the code to run properly:
+```
+ln -s path/to/{fhibe_version}_downsampled_public/data path/to/fairness-benchmark/utility_evaluation/data
+```
+where `{fhibe_version}` is the version of FHIBE you are using (e.g. `fhibe.20250716.u.gT5_rFTA`).
+
 ### Poetry installation
 
 **Note**: Some users encountered errors installing the Poetry environment on Ubuntu 22.04. Specifically, the psycopg2 package failed to install due to missing system packages like gcc. To resolve this issue, run the following commands before poetry add:
@@ -38,7 +50,8 @@ After this is complete, run the following commands in a shell:
 ```shell
 poetry run mim install mmcv==2.2.0
 poetry run mim install mmpose==1.3.1
-sed -i "s/mmcv_maximum_version = '2.2.0'/mmcv_maximum_version = '2.3.0'/" "$(poetry env info --path)/lib/python3.10/site-packages/mmdet/__init__.py"
+PYVERSION=$(poetry env info | grep "^Python:" | head -n 1 | awk '{split($2,a,"."); print "python"a[1]"."a[2]}')
+sed -i "s/mmcv_maximum_version = '2.2.0'/mmcv_maximum_version = '2.3.0'/" "$(poetry env info --path)/lib/$PYVERSION/site-packages/mmdet/__init__.py"
 ```
 
 ### In-place ABN
@@ -46,8 +59,7 @@ sed -i "s/mmcv_maximum_version = '2.2.0'/mmcv_maximum_version = '2.3.0'/" "$(poe
 inplace_abn is not compatible with poetry, so we install it manually via pip.
 
 ```shell
-poetry shell
-pip install inplace_abn
+poetry run pip install inplace_abn
 ```
 
 Note: `poetry add inplace_abn` works after the pip install, but it would break future uses of `poetry install`.
@@ -72,17 +84,13 @@ sed -i "s/from torchvision.transforms.functional_tensor import rgb_to_grayscale/
 Entering poetry shell (equiv to `conda activate <env name>`):
 
 ```shell
+# If you have poetry version <2.0 then do:
 poetry shell
+# if you have poetry version >=2.0 then do:
+eval $(poetry env activate)
 ```
 
-To exit the shell, run:
-
-```shell
-exit
-```
-
-Once you have exited the shell, you must put `poetry run` before any commands that call Python. If you remain in the shell, you may omit the `poetry run` prefix when running commands.
-
+If you prefer, you can stay outside of the shell and put `poetry run` before any commands that call Python. If you remain in the shell, you may omit the `poetry run` prefix when running commands.
 
 
 Since only the FHIBE dataset is provided with this code relase, please restrict the run to fhibe dataset, from the poetry shell:
