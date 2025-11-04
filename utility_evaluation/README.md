@@ -38,7 +38,8 @@ After this is complete, run the following commands in a shell:
 ```shell
 poetry run mim install mmcv==2.2.0
 poetry run mim install mmpose==1.3.1
-sed -i "s/mmcv_maximum_version = '2.2.0'/mmcv_maximum_version = '2.3.0'/" "$(poetry env info --path)/lib/python3.10/site-packages/mmdet/__init__.py"
+PYVERSION=$(poetry env info | grep "^Python:" | head -n 1 | awk '{split($2,a,"."); print "python"a[1]"."a[2]}')
+sed -i "s/mmcv_maximum_version = '2.2.0'/mmcv_maximum_version = '2.3.0'/" "$(poetry env info --path)/lib/$PYVERSION/site-packages/mmdet/__init__.py"
 ```
 
 ### In-place ABN
