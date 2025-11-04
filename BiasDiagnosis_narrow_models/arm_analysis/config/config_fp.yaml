@@ -1,11 +1,10 @@
-
+# TODO: Update json_file_path and annotation_path below based on your dataset+metadata download location
 #preprocessing annotation file 
 #json_file_path: "data/raw/fp/results_f1.json"
 json_file_path: "../../utility_evaluation/results/face_parsing/fhibe_face_crop_align/dml_csr/results_f1.json"
 
 threshold: 0.8
-#annotation_path: "data/raw/fhibe_face_crop_align.csv"
-annotation_path: "data/raw/fhibe_face_crop_align.csv"
+annotation_path: "data/processed/fhibe_face_crop_align/fhibe_face_crop_align.csv"
 nametosave_preprocess: "dmlcsr_fhibe_all.csv"
 attribute_files_path: "data/processed/attribute_files/fp/"
 

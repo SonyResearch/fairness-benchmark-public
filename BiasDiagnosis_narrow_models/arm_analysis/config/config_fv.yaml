@@ -1,8 +1,9 @@
+# TODO: Update metadata paths below
 #preprocessing model outputs to generate score files
 #json_file_path: "data/raw/fv/arcface/model_outputs.json"
 #version: "allfhibe_allgenimposter.txt"
 
-json_file_path: "../../utility_evaluation/results/face_verification/fhibe_face_crop_align/arcface/arcface/model_outputs.json"
+json_file_path: "../../results/face_verification/fhibe_face_crop_align/arcface/model_outputs.json"
 version: "allfhibe_allgenimposter.txt"
 
  #preprocessing annotation file 

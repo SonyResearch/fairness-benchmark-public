@@ -1,3 +1,4 @@
+# TODO: Update the dataset_csv path below based on your dataset+metadata download location
 logs:
     output_root_dir: "../embeddings"
     experiment_id: "image_embedding"
@@ -6,7 +7,7 @@ dataset:
     FHIBE:
         dataloader_class: "FHIBEDataset"
         dataloader_args:
-            dataset_csv: "../../../data/processed/fhibe_downsampled/fhibe_downsampled_extended_foundation.csv"
+            dataset_csv: "../../../data/processed/fhibe_downsampled/fhibe_downsampled.csv"
 
 model:
     CLIP:

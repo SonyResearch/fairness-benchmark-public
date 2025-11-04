@@ -1,3 +1,4 @@
+# TODO: Update metadata csv dependency paths below based on your dataset+metadata download location
 logs:
     output_root_dir: "logs"
     experiment_id: "CCv1"
