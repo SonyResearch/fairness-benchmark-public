@@ -341,12 +341,7 @@ def align_faces(
                 success.append(True)
                 pbar.update(1)
                 continue
-            
-            if os.path.isdir(os.path.dirname(aligned_img_filepath)):
-                success.append(False)
-                pbar.update(1)
-                continue
-            
+
             try:
                 img = Image.open(img_filepath).convert("RGB")
             except (FileNotFoundError, UnidentifiedImageError):
