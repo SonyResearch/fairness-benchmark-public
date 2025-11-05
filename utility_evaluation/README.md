@@ -13,12 +13,12 @@ The code was intended to run on Ubuntu 22.04, but should run in any compatible L
 ### Symlink the dataset
 In order for utility evaluation code to run, the code expects the data/ directory to be in the following location:
 ```
-fairness-benchmark/utility_evaluation/data/
+fairness-benchmark-public/utility_evaluation/data/
 ```
 
 Rather than moving the dataset to this location, you can create a symlink to the location where you downloaded the data. This will allow the code to run properly:
 ```
-ln -s path/to/{fhibe_version}_downsampled_public/data path/to/fairness-benchmark/utility_evaluation/data
+ln -s path/to/{fhibe_version}_downsampled_public/data path/to/fairness-benchmark-public/utility_evaluation/data
 ```
 where `{fhibe_version}` is the version of FHIBE you are using (e.g. `fhibe.20250716.u.gT5_rFTA`).
 
