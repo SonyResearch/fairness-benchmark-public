@@ -125,8 +125,14 @@ eval $(poetry env activate)
 If you prefer, you can stay outside of the shell and put `poetry run` before any commands that call Python. If you remain in the shell, you may omit the `poetry run` prefix when running commands.
 
 
-Since only the FHIBE dataset is provided with this code relase, please restrict the run to fhibe dataset, from the poetry shell:
+Since only the FHIBE dataset is provided with this code relase, please restrict the run to fhibe dataset, from the poetry shell.
 
+For `Pose Estimation`, `Person Segmentation`, `Person Detection` and `Face Detection` you can run the following command:
 ```shell
 python main.py -d fhibe
+```
+
+For `Face Parsing`, `Face Verification`, `Face Reconstruction` and `Face Super-Resolution` you can run the following command:
+```shell
+python main.py -d fhibe_face
 ```
