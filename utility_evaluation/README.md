@@ -6,12 +6,12 @@
 
 **For ease of analysis, we are running the utility tasks to get the results for all combinations of tasks and models (including latest version of FHIBE and FACET), and storing the intermediate results for downstream tasks.**
 
-## Run the code
+## Run the Code
 The code was intended to run on Ubuntu 22.04, but should run in any compatible Linux environment. The instructions are provided for Ubuntu 22.04.
-<!-- TODO: Mention if we need to  -->
+
 
 ### Symlink the dataset
-In order for utility evaluation code to run, the code expects the data/ directory to be in the following location
+In order for utility evaluation code to run, the code expects the data/ directory to be in the following location:
 ```
 fairness-benchmark/utility_evaluation/data/
 ```
@@ -22,6 +22,38 @@ ln -s path/to/{fhibe_version}_downsampled_public/data path/to/fairness-benchmark
 ```
 where `{fhibe_version}` is the version of FHIBE you are using (e.g. `fhibe.20250716.u.gT5_rFTA`).
 
+## Third-Party Computer Vision Model Weights Setup
+
+To execute evaluations you must manually download specific pretrained model weights that are NOT bundled. Place each file at the exact path shown in the `Model Weights Filepath` column; otherwise the evaluators raise FileNotFoundError. **Paths are relative to the repository root.**
+
+| Task | Models | Implementation in Utility Evaluation codebase | Model Weights Filepath |
+|------|--------|-----------------------------------------------|------------------------|
+| **Keypoint estimation** | MMPose - ViTPose | [mmpose/configs/body_2d_keypoint/topdown_heatmap/coco/vitpose_coco.md at main · open-mmlab/mmpose (github.com)](https://github.com/open-mmlab/mmpose) | `utility_evaluation/model_weights/keypoint_estimation/vit_pose/td-hm_ViTPose-huge_3rdparty_coco-256x192-5b738c8e_20230314.pth`<br>`utility_evaluation/model_weights/keypoint_estimation/vit_pose/vitpose-h.pth` |
+| | HRNet | https://github.com/leoxiaobin/deep-high-resolution-net.pytorch | `utility_evaluation/model_weights/keypoint_estimation/hrnet/pose_hrnet_w32_256x256.pth`<br>`utility_evaluation/model_weights/keypoint_estimation/hrnet/pose_hrnet_w48_384x288.pth` |
+| | Simple Baseline | https://github.com/microsoft/human-pose-estimation.pytorch | `utility_evaluation/model_weights/keypoint_estimation/simple_baseline/pose_resnet_152_384x288.pth.tar`<br>`utility_evaluation/model_weights/keypoint_estimation/simple_baseline/pose_resnet_152_384x384.pth.tar` |
+| **Person detection** | MMDetection - Faster RCNN | https://github.com/open-mmlab/mmdetection/blob/master/configs/faster_rcnn | `utility_evaluation/model_weights/person_detection/faster_rcnn/faster_rcnn_r50_fpn_1x_coco-person_20201216_175929-d022e227.pth` |
+| | MMDetection - DETR | https://github.com/open-mmlab/mmdetection/blob/master/configs/detr | `utility_evaluation/model_weights/person_detection/detr/detr_r50_8xb2-150e_coco_20221023_153551-436d03e8.pth` |
+| | MMDetection - Deformable DETR | https://github.com/open-mmlab/mmdetection/blob/master/configs/deformable_detr | `utility_evaluation/model_weights/person_detection/deformable_detr/deformable-detr-refine-twostage_r50_16xb2-50e_coco_20221021_184714-acc8a5ff.pth` |
+| | MMDetection - DDOD | https://github.com/open-mmlab/mmdetection/blob/master/configs/ddod | `utility_evaluation/model_weights/person_detection/ddod/ddod_r50_fpn_1x_coco_20220523_223737-29b2fc67.pth` |
+| **Face detection** | RetinaFace | https://github.com/xinntao/facexlib/ | |
+| | Dlib | https://github.com/davisking/dlib/blob/master/python_examples/face_detector.py | |
+| | MTCNN | https://github.com/timesler/facenet-pytorch/blob/master/models/mtcnn.py + https://github.com/ZhaoJ9014/face.evoLVe/blob/master/applications/align | `utility_evaluation/model_weights/face_detection/mtcnn/onet.npy`<br>`utility_evaluation/model_weights/face_detection/mtcnn/pnet.npy`<br>`utility_evaluation/model_weights/face_detection/mtcnn/rnet.npy` |
+| **Face parsing** | DML_CSR | https://github.com/deepinsight/insightface/tree/master/parsing/dml_csr | `utility_evaluation/model_weights/face_parsing/dml_csr/DML_CSR.zip`<br>`utility_evaluation/model_weights/face_parsing/dml_csr/dml_csr_celebA.pth`<br>`utility_evaluation/model_weights/face_parsing/dml_csr/dml_csr_helen.pth`<br>`utility_evaluation/model_weights/face_parsing/dml_csr/dml_csr_lapa.pth` |
+| **Person (vs. bg) parsing** | MMDetection - Mask R-CNN | https://github.com/open-mmlab/mmdetection/blob/master/configs/mask_rcnn | `utility_evaluation/model_weights/person_parsing/mask_rcnn_instance/mask_rcnn_x101_64x4d_fpn_mstrain-poly_3x_coco_20210526_120447-c376f129.pth` |
+| | MMDetection - Cascade R-CNN | https://github.com/open-mmlab/mmdetection/blob/master/configs/cascade_rcnn | `utility_evaluation/model_weights/person_parsing/cascade_rcnn_instance/cascade_mask_rcnn_x101_64x4d_fpn_mstrain_3x_coco_20210719_210311-d3e64ba0.pth` |
+| | MMDetection - Mask2Former | https://github.com/open-mmlab/mmdetection/blob/master/configs/mask2former | `utility_evaluation/model_weights/person_parsing/mask2former_instance/mask2former_swin-s-p4-w7-224_8xb2-lsj-50e_coco_20220504_001756-c9d0c4f2.pth` |
+| **Face verification** | CurricularFace | https://github.com/HuangYG123/CurricularFace | `utility_evaluation/model_weights/face_verification/curricular_face/CurricularFace_Backbone.pth` |
+| | ArcFace | https://github.com/ZhaoJ9014/face.evoLVe | `utility_evaluation/model_weights/face_verification/arcface/backbone_ir50_ms1m_epoch63.pth` |
+| | FaceNet | https://github.com/timesler/facenet-pytorch | |
+| **Face hallucination** | GFP-GAN | https://github.com/TencentARC/GFPGAN | `utility_evaluation/model_weights/face_hallucination/gfpgan/GFPGANv1.4.pth` |
+| | GPEN | https://github.com/yangxy/GPEN | `utility_evaluation/model_weights/face_hallucination/gpen/GPEN-BFR-512.pth` |
+| **Face encoding** | Re-Style e4e | https://github.com/yuval-alaluf/restyle-encoder | `utility_evaluation/model_weights/face_encoding/restyle/restyle_e4e_ffhq_encode.pt` |
+| | Re-Style pSp | https://github.com/yuval-alaluf/restyle-encoder | `utility_evaluation/model_weights/face_encoding/restyle/restyle_psp_ffhq_encode.pt` |
+
+#### CV Model Weight Setup Notes
+- Some models (FaceNet, RetinaFace, Dlib) auto-download as part of the package, hence not having explicit filepaths included
+- Do not rename files; path matching is strict.
+
 ### Poetry installation
 
 **Note**: Some users encountered errors installing the Poetry environment on Ubuntu 22.04. Specifically, the psycopg2 package failed to install due to missing system packages like gcc. To resolve this issue, run the following commands before poetry add:
@@ -31,7 +63,7 @@ sudo apt-get update
 sudo apt-get install build-essential python3-dev libpq-dev pipx
 ```
 
-First, follow the instructions [official instructions](https://python-poetry.org/docs/) to install poetry:
+First, follow the [official instructions](https://python-poetry.org/docs/) to install poetry:
 
 ```shell
 pipx install poetry

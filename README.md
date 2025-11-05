@@ -70,10 +70,10 @@ Throughout the codebase, references will be made to some of the metadata json an
 ## Utility evaluation
 This portion of the codebase is for executing fairness benchmarks on the FHIBE dataset across a variety of tasks.
 
-refer to readme in `fairness-benchmark/utility_evaluation/README.md`
+Refer to readme in `fairness-benchmark/utility_evaluation/README.md` for further details.
 
 ## Bias Diagnosis Foundation Models
-The code incldued in this section has a series of config yaml files; you'll need to update the directories to point to the dataset+metadata archive you downloaded earlier.
+The code included in this section has a series of config yaml files; you'll need to update the directories to point to the dataset+metadata archive you downloaded earlier.
 <!-- TODO: Add high level description here -->
 refer to readme in `BiasDiagnosis_foundation_models` and `config` folder.
 
