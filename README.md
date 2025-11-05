@@ -74,9 +74,9 @@ Refer to readme in `fairness-benchmark-public/utility_evaluation/README.md` for 
 
 ## Bias Diagnosis Foundation Models
 The code included in this section has a series of config yaml files; you'll need to update the directories to point to the dataset+metadata archive you downloaded earlier.
-<!-- TODO: Add high level description here -->
-refer to readme in `BiasDiagnosis_foundation_models` and `config` folder.
+
+Refer to readme in `fairness-benchmark-public/BiasDiagnosis_foundation_models/README.md`
 
 ## Bias Diagnosis Narrow Models
-<!-- TODO: Add high level description here -->
-refer to readme in `BiasDiagnosis_narrow_models` and `config` folder.
+
+Refer to readme in `fairness-benchmark-public/BiasDiagnosis_narrow_models/README.md` 
