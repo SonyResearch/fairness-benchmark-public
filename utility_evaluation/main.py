@@ -63,14 +63,14 @@ def get_evaluation_API(
             n=MINI_DATASET_SIZE,
             random_state=DEFAULT_RANDOM_STATE,
         ).reset_index()
-    
+
     if dataset_base == "fhibe":
         evalAPI = FHIBEEval(
             dataframe=dataframe,
             age_buckets=age_buckets,
             intersectional_column_names=intersectional_column_names,
         )
-    
+
     elif dataset_base == "fhibe_face":
         evalAPI = FHIBEFaceEval(
             dataframe=dataframe,
@@ -154,9 +154,22 @@ def main(
         for dataset_name in EVAL_TASKS[task_name]["datasets"]:
             if datasets:
                 keep_dataset = False
+
                 for dataset_part in datasets:
+                    # must match the general family name
                     if dataset_part in dataset_name:
+                        # Rule 1: face vs non-face families must stay separate
+                        dataset_part_has_face = "face" in dataset_part
+                        dataset_name_has_face = "face" in dataset_name
+
+                        # Skip mismatched families
+                        if dataset_part_has_face != dataset_name_has_face:
+                            continue
+
+                        # If we reach here, it's a valid match
                         keep_dataset = True
+                        break  # no need to check further
+
                 if not keep_dataset:
                     continue
 
@@ -213,9 +226,7 @@ def main(
                     "prediction_change_map": prediction_change_map,
                 }
             elif task_name == "face_encoding":
-                annotations_dataframe, img_filepaths = (
-                    evalAPI.prepare_face_encoding()
-                )
+                annotations_dataframe, img_filepaths = evalAPI.prepare_face_encoding()
                 other_args = {
                     "aligned": evalAPI.is_aligned,
                 }
