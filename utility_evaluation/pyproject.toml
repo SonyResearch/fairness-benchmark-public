@@ -46,6 +46,7 @@ openai-clip = "^1.0.1"
 mlxtend = "^0.23.1"
 pyyaml = "^6.0.2"
 seaborn = "^0.13.2"
+transformers = "^4.57.1"
 
 [build-system]
 requires = ["poetry-core"]
